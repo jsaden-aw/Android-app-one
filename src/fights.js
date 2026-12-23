@@ -1,0 +1,6 @@
+// foes for each story fight, plus the party the balance test should expect there
+export const FIGHTS = {
+  first: { tier: [0.75, 0, 0], foes: ['deckhand'], lv: 1, party: 1, from: 1 }, beach: { tier: [1.1, 0, 0], foes: ['deckhand', 'deckhand'], lv: 1, party: 2 }, night: { tier: [1.7, 3, 2], foes: ['deckhand', 'deckhand', 'bloater'], lv: 2, party: 3 }, well: { tier: [2.1, 3, 1], foes: ['tally'], lv: 2, party: 3 },
+  raid1: { tier: [1.7, 2, 1], foes: ['raider', 'raider', 'raider'], lv: 2, party: 3 }, raid2: { tier: [3, 5, 3], foes: ['raider', 'witch', 'raider'], lv: 3, party: 4 }, curse: { tier: [2.6, 4, 2], foes: ['bloater', 'bloater', 'deckhand'], lv: 3, party: 4 }, nettle: { tier: [2.1, 3, 1], foes: ['nettle', 'witch', 'raider', 'raider'], lv: 3, party: 4, weapon: 1 },
+  gate: { tier: [3.5, 7, 3], foes: ['deckhand', 'bloater', 'deckhand', 'deckhand'], lv: 4, party: 4, weapon: 1 }, guard: { tier: [3.4, 8, 3], foes: ['tally', 'tally'], lv: 4, party: 4, weapon: 1 }, captain: { tier: [2.9, 6, 2], foes: ['captain', 'deckhand', 'deckhand'], lv: 5, party: 4, weapon: 1, potion: 3 }, tallyman: { tier: [3, 7, 1], foes: ['tallyman', 'tally'], lv: 5, party: 4, weapon: 2, potion: 4, from: 1 }, tallyman2: { tier: [3.7, 8, 1], foes: ['tallyman'], lv: 5, party: 4, weapon: 2, potion: 4, from: 1 },
+};

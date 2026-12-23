@@ -1,51 +1,40 @@
-# Carillon: The Bell Isles
+# Rolling Bones
 
-A solo, turn-based tactical adventure for Android. Every island hangs from the song of a great bell. Someone has stolen the clapper from Tintle's, and the island is sinking.
+A solo, dice-driven party RPG for Android. Tabletop rules, side-view turn-based battles, and companions who remember what you did.
 
-![Title screen](docs/title.png)
-![A fight in the Hushwood](docs/fight.png)
+![Title](docs/title.png)
+![A battle](docs/fight.png)
 
 ## Install on a phone
 
-1. On the phone, download [`dist/Carillon.apk`](dist/Carillon.apk).
+1. On the phone, download [`dist/RollingBones.apk`](dist/RollingBones.apk).
 2. Open it and allow installs from your browser when Android asks.
 3. Play in landscape. It works offline and asks for no permissions.
 
-Needs Android 7 or newer, with an up-to-date Android System WebView.
+Needs Android 7 or newer, with an up-to-date Android System WebView. It installs beside *Carillon*, the earlier game, which is still in this repository's history.
 
 ## What's in it
 
-- **Hero creator:** 4 classes, 2 builds, 3 hairstyles, 10 hair colours, 8 skin tones, 6 eye colours, 8 outfits, and a name.
-- **Clangor** (hammer brawler), **Thrum** (harp-bow archer), **Murmur** (twin-blade trickster), **Chime** (bell-staff mender). Each has 5 spells.
-- **Guided opening:** an illustrated intro, a landing-field tutorial, and a coached first fight.
-- **Four islands** with quests, a hat shop, a forge, wandering creatures and a boss.
-- **Tactical fights:** action and movement points, line of sight, facing and back hits, pushes, poison, shields, summons.
-- **Echo Rift:** an endless challenge that opens after the story.
+- **Hero creation:** Berserker, Rogue, Hexer or Mud Priest, each with 5 skills, plus a name, colours, a past, and standard or rolled (4d6) abilities.
+- **Tutorial:** walking, talking, a first skill check and a coached first fight.
+- **Battles:** d20 against armour, saving throws, advantage, critical hits, death saves, and one action plus one bonus action a turn.
+- **Story:** 5 places, 3 companions with approval, and choices settled by talking, dice or force. Three endings.
 
-## How it's made
+## Building
 
-Everything is original. The art is sculpted in code (`src/art4`), rendered offline into sprites, and recoloured at run time so any palette works on any hero. Music and sounds are synthesised while you play (`src/game/audio.js`).
+The art comes from licensed packs, so neither the packs nor the sheets made from them are stored here.
 
-| Folder | Contents |
-| --- | --- |
-| `src/data` | Classes, spells, creatures, maps, palettes |
-| `src/game` | The game: world, fights, story, interface, audio |
-| `src/art4`, `src/art3/sdf.js` | The sprite renderer and all models |
-| `android` | The Android app that hosts the game |
-| `www` | The built game, playable from any web server |
-| `tools` | Build, art rendering and tests |
-
-## Build
-
-```sh
+```
 npm install
-npm run build    # bundles the game into www/
-npm run check    # story map and combat balance checks
-npm run apk      # builds and signs dist/Carillon.apk
+python3 tools/pack.py <packs> <axe-warrior frames> <unzipped towers PNG>   # writes www/a
+node tools/build.mjs
+KS=/path/to/your.keystore bash tools/apk.sh
 ```
 
-`npm run apk` needs `aapt`, `apksigner`, `zipalign`, `dalvik-exchange` and the android-23 platform (Debian or Ubuntu packages), plus a JDK. It creates `android/carillon.keystore` if there isn't one. Keep that file: updates only install over a version signed with the same key. It is ignored by git on purpose.
+`<packs>` needs folders named `goblin`, `pirate`, `water-and-fire` and `summer`, one per unzipped pack.
 
-The play tests (`tools/fulltest.mjs`, `tools/misc.mjs`) and art rendering (`tools/assets.mjs`) also need Playwright with Chromium.
+Checks (`NODE_PATH` must point to a Playwright install): `tools/bal.sh` for balance, `tools/maps.mjs` for reachability, `tools/play.mjs <class> <style>` for a full playthrough, and `tools/extra.mjs lose|sizes|screens`.
 
-Fonts: Caprasimo and Alegreya Sans, under the SIL Open Font License (see `www/f`).
+## Credits
+
+Characters, tiles, towers and magic effects: CraftPix.net packs, under the [CraftPix licence](https://craftpix.net/file-licenses/). Fonts: Pirata One and Alegreya Sans, SIL Open Font License. Music and sounds are generated in code.

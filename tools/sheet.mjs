@@ -1,4 +1,0 @@
-import { pool } from './pool.mjs'; import { png } from '../src/art4/core.js'; import fs from 'fs';
-const [, , out, spec] = process.argv, jobs = JSON.parse(spec); const cols = +process.argv[4] || 4, ims = []; await pool(jobs.map((j, n) => ({ t: 'test', n, sc: 110, w: 640, h: 800, ...j })), r => ims[r.n] = r.im);
-const w = Math.max(...ims.map(i => i.w)), h = Math.max(...ims.map(i => i.h)), W = w * cols, H = h * Math.ceil(ims.length / cols), px = Buffer.alloc(W * H * 4); for (let i = 0; i < W * H; i++) px.set([150, 196, 178, 255], i * 4);
-ims.forEach((m, n) => { const X = n % cols * w, Y = (n / cols | 0) * h; for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const s = (y * m.w + x) * 4, d = ((Y + y) * W + X + x) * 4, a = m.px[s + 3] / 255; for (let k = 0; k < 3; k++) px[d + k] = px[d + k] * (1 - a) + m.px[s + k] * a; } }); fs.writeFileSync(out, png({ w: W, h: H, px }, true));

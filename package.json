@@ -1,0 +1,3 @@
+{ "name": "carillon", "version": "1.0.0", "private": true, "type": "module", "description": "Carillon: The Bell Isles, a solo tactical adventure for Android",
+  "scripts": { "build": "node tools/build.mjs", "apk": "node tools/build.mjs && bash tools/apk.sh", "check": "node tools/check-story.mjs && node tools/balance.mjs" },
+  "devDependencies": { "@fontsource/alegreya-sans": "^5.3.1", "@fontsource/caprasimo": "^5.3.1", "esbuild": "^0.28.2" } }

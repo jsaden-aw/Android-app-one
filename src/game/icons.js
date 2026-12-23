@@ -1,0 +1,25 @@
+// Hand-plotted icons. Two-tone glyphs on a 48 grid: --a is the light tone, --b the accent.
+const G = {
+  pluck: '<path class=b d="M9 41 33 15l3 3L12 43z"/><path d="M27 8l14-1-1 14-5-3-6-6z"/><path d="M6 34l9 9-8 1z"/>',
+  recoil: '<path d="M8 8c10 9 10 23 0 32l5 3c14-11 14-27 0-38z"/><path class=b d="M20 12c7 7 7 17 0 24l4 3c10-9 10-21 0-30z"/><path d="M31 21h7v-5l8 8-8 8v-5h-7z"/>',
+  tremolo: '<path class=b d="m24 3 5 12 12-5-5 12 11 4-11 5 4 12-12-5-5 9-5-10-11 4 5-12-10-5 11-4-5-11 12 5z"/><circle cx=24 cy=25 r=6 />',
+  snare: '<path d="M10 24a14 14 0 1 0 14-14v6a8 8 0 1 1-8 8z"/><path class=b d="m26 2 0 20-14-10z"/>',
+  crescendo: '<path class=b d="M3 24 40 9v4L14 24l26 11v4z"/><path d="M20 21h15v-6l10 9-10 9v-6H20z"/>',
+  clang: '<path d="M14 9 31 6l6 19-19 8z"/><path class=b d="m24 28 5-2 8 18-6 2z"/><path class=b d="m3 12 7 3-1 4-7-3zm3-9 6 5-3 3-5-5z"/>',
+  hook: '<path d="M24 4h6v18a9 9 0 1 1-18 0h-5l8-10 8 10h-5a3.500 3.500 0 1 0 6 0z"/><path class=b d="M30 5h12v5H30zM34 13h10v5H34z"/>',
+  brace: '<path d="M24 3 42 9c0 18-6 29-18 36C12 38 6 27 6 9z"/><path class=b d="M24 9v29C16 33 12 25 12 13z"/>',
+  peal: '<path d="M18 20c0-9 12-9 12 0l3 9H15z"/><path class=b d="M3 34h42l-4 5H7zm8 8h26l-4 4H15z"/><path class=b d="m6 27-3-8 7 5zm36 0 3-8-7 5zM21 4h6l-3 7z"/>',
+  lastword: '<path d="M8 6h32v24H26L15 41V30H8z"/><path class=b d="M21 10h6l-1 11h-4zM21.500 23h5v5h-5z"/>',
+  nip: '<path d="M38 5 17 26l5 5L43 10z"/><path class=b d="m12 25 11 11-4 2-3-3-8 9-4-4 9-8-3-3z"/>',
+  slip: '<path d="M27 5c9 0 13 9 10 17L31 38H17l-4-16C11 13 18 5 27 5z" opacity=".45"/><path class=b d="M6 24h18v-8l16 13-16 13v-8H6z"/>',
+  sour: '<path d="M20 6 38 3v26a7 6 0 1 1-5-6V12l-8 1v21a7 6 0 1 1-5-6z"/><path class=b d="M9 8c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z"/>',
+  trade: '<path d="M6 17h22v-7l14 11H6z"/><path class=b d="M42 31H20v7L6 27h36z"/>',
+  duet: '<path d="M6 5 34 33l-5 5L4 12z"/><path class=b d="M42 5 14 33l5 5 25-26z"/><path d="m31 41 9-9 4 4-9 9zM17 41l-9-9-4 4 9 9z"/>',
+  toll: '<path d="M24 5c-9 0-11 8-12 20l-5 9h34l-5-9C35 13 33 5 24 5z"/><circle class=b cx=24 cy=39 r=5 />',
+  mend: '<path d="M24 42C8 31 4 23 6 15c3-9 14-9 18-1 4-8 15-8 18 1 2 8-2 16-18 27z"/><path class=b d="M21 15h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/>',
+  dingling: '<path d="M24 10c-8 0-10 7-11 17l-4 8h30l-4-8c-1-10-3-17-11-17z"/><path class=b d="M8 21C1 17 2 9 6 6c1 6 4 7 9 8zm32 0c7-4 6-12 2-15-1 6-4 7-9 8zM19 21h4v7h-4zm7 0h4v7h-4z"/>',
+  halo: '<path d="M24 14c12 0 20 4 20 10s-8 10-20 10S4 30 4 24s8-10 20-10zm0 5c-9 0-14 3-14 5s5 5 14 5 14-3 14-5-5-5-14-5z"/><path class=b d="M22 2h4v9h-4zM8 5l3-2 5 7-3 2zm32 0-3-2-5 7 3 2zM22 37h4v9h-4z"/>',
+  grandtoll: '<path d="M24 9c-7 0-9 6-10 16l-4 8h28l-4-8c-1-10-3-16-10-16z"/><path class=b d="M9 8C3 15 3 25 6 32l-4 2C-1 25 0 13 5 5zm30 0c6 7 6 17 3 24l4 2c3-9 2-21-3-29zM19 36h10l-5 9z"/>',
+  cake: '<path d="M8 24c0-13 32-13 32 0z"/><path class=b d="M9 27h30l-4 15H13z"/><circle cx=24 cy=8 r=4 />',
+  bag: '<path d="M10 17h28l4 25H6z"/><path class=b d="M16 17c0-15 16-15 16 0h-4c0-9-8-9-8 0z"/><path class=b d="M20 25h8v7h-8z"/>', gear: '<path d="M20 3h8l1 6 5 2 5-3 5 6-4 5 1 5 5 3-3 8-6-1-4 4 1 6-8 2-3-5h-5l-4 5-7-4 2-6-3-4-6 0-2-8 5-3v-5l-4-5 5-6 6 3 4-2z"/><circle class=b cx=24 cy=24 r=7 />', book: '<path d="M4 9c8-3 15-2 19 2v31c-5-4-12-4-19-2z"/><path class=b d="M44 9c-8-3-15-2-19 2v31c5-4 12-4 19-2z"/>', coin: '<circle cx=24 cy=24 r=19 /><path class=b d="M24 12c-5 0-6 5-7 12l-3 5h20l-3-5c-1-7-2-12-7-12z"/>' };
+export const icon = n => `<svg viewBox="0 0 48 48" class="ic" aria-hidden="true">${G[n] || ''}</svg>`;

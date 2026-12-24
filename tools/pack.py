@@ -49,7 +49,8 @@ def tiles():
     want = {sum(1 << j for j, v in enumerate(b) if v) for b in [[(m >> j) & 1 for j in range(8)] for m in range(256)] if all(not (b[4 + j] and (b[[1, 1, 3, 3][j]] or b[[0, 2, 2, 0][j]])) for j in range(4))}
     miss = sorted(want - set(keys)); print('tiles', len(keys), 'missing', miss)
     ks = sorted(keys); order = [keys[k] for k in ks]
-    G = {'green': (0, 1, 1), 'forest': (32, .85, .74), 'sea': (76, .92, 1.12), 'moor': (112, .42, .58), 'marsh': (-14, .72, .62), 'deep': (95, .8, .5)}; S = {'sand': (0, 1, 1), 'dirt': (-4, .95, .72), 'stone': (118, .22, .74), 'dusk': (-22, .5, .7)}
+    G = {'green': (0, 1, 1), 'forest': (32, .85, .74), 'sea': (76, .92, 1.12), 'moor': (112, .42, .58), 'marsh': (-14, .72, .62), 'deep': (95, .8, .5),
+         'autumn': (-39, .9, 1.12), 'dune': (-27, .62, 1.32), 'jungle': (24, 1.2, .66), 'snow': (76, .13, 1.55), 'crystal': (122, .55, .74), 'ash': (150, .16, .42), 'ice': (74, .42, 1.42), 'lava': (-52, 1.5, 1.5), 'murk': (44, .75, .5)}; S = {'sand': (0, 1, 1), 'dirt': (-4, .95, .72), 'stone': (118, .22, .74), 'dusk': (-22, .5, .7), 'clay': (-7, 1.12, .92), 'frost': (124, .16, .98), 'cinder': (-10, .4, .4), 'loam': (4, .8, .6), 'gem': (176, .34, .92)}
     def grade(a, p): h = hsv(a.astype(np.uint8)).copy(); h[..., 0] = (h[..., 0] + p[0]) % 256; h[..., 1] *= p[1]; h[..., 2] *= p[2]; return rgb(h)
     def soft(a):  # 1 on grass, its rim and the ink line; 0 on open sand
         a = a.astype(np.float32); d = np.abs(a - np.array([231, 184, 115])).max(-1); sandy = (a[..., 0] - a[..., 1] > 22) & (a[..., 0] > 190); return np.where(sandy, 0, np.clip((d - 18) / 50, 0, 1))
@@ -70,6 +71,7 @@ def sheet(name, items, W=2040):
     for (key, *_), p in zip(items, pos): m[key][:2] = p
     return m
 if __name__ == '__main__':
+    if 'tiles' in sys.argv: A = json.load(open(OUT + 'art.json')); A['tiles'] = tiles(); json.dump(A, open(OUT + 'art.json', 'w'), separators=(',', ':')); sys.exit()
     os.makedirs(OUT, exist_ok=True)
     with ProcessPoolExecutor(4) as ex: C = dict(ex.map(char, CH))
     P = [(os.path.basename(f).split('_')[-1][:-4].replace('Prop - ', '').replace('prop - ', '').lower().replace(' ', '_'), f, .8) for f in sorted(glob.glob(B + 'summer/PNG/*rop - *.png'))]

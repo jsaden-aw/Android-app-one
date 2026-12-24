@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Turns the raw art packs into the game's sprite sheets.  python3 -I tools/pack.py <packs folder> <folder with the axe-warrior frames> <folder with the unzipped towers>"""
+"""Turns the raw art packs into the game's sprite sheets.  python3 -I tools/pack.py <packs folder> <folder with war/, orc/ and cave/: one PNG per pose in 840x720 cells> <folder with the unzipped towers>"""
 import sys, glob, json, os
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
 B, WAR, TOW = [p.rstrip('/') + '/' for p in sys.argv[1:4]]; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../www/a/')
 CH = {  # folder, standing height in the sheet
- 'viking': (None, 230), 'chief': (B + 'goblin/Chief Goblin', 225), 'nix': (B + 'goblin/Female Goblin', 215), 'gob': (B + 'goblin/Male Goblin', 210),
+ 'viking': (WAR + 'war', 214), 'orc': (WAR + 'orc', 222), 'cave': (WAR + 'cave', 216), 'chief': (B + 'goblin/Chief Goblin', 225), 'nix': (B + 'goblin/Female Goblin', 215), 'gob': (B + 'goblin/Male Goblin', 210),
  'captain': (B + 'pirate/Pirate Leader', 250), 'zombie': (B + 'pirate/Pirate Zombie', 225), 'squid': (B + 'pirate/Squidman', 235) }
-SETS = [('fi', 'Front - Idle', 2), ('fw', 'Front - Walking', 2), ('bi', 'Back - Idle', 2), ('bw', 'Back - Walking', 2), ('li', 'Left - Idle', 2), ('lw', 'Left - Walking', 2), ('la', 'Left - Attacking', 1), ('lh', 'Left - Hurt', 2)]
+E = slice(None, None, 2); SETS = [(v + k, f'{n} - {q}', c) for v, n in (('f', 'Front'), ('b', 'Back'), ('l', 'Left')) for k, q, c in (('i', 'Idle', E), ('w', 'Walking', E), ('a', 'Attacking', slice(None) if v == 'l' else E), ('h', 'Hurt', E if v == 'l' else slice(0, 8, 2)))] + [('fk', 'Front - Idle Blinking', slice(0, 3, 2)), ('lk', 'Left - Idle Blinking', slice(0, 3, 2)), ('d', 'Dying', slice(0, 1))]
 def pack(ims, W):
     x = y = h = 0; pos = []
     for im in ims:
@@ -22,19 +22,24 @@ def small(im, k):  # resize with premultiplied alpha so outlines keep clean edge
     c = [np.asarray(Image.fromarray(a[..., i]).resize((w, h), Image.LANCZOS)) for i in range(4)]; al = np.clip(c[3], 0, 255); m = np.maximum(al, 1) / 255
     return Image.fromarray(np.dstack([np.clip(c[i] / m, 0, 255) for i in range(3)] + [al]).round().astype(np.uint8), 'RGBA')
 def char(n):
-    d, H = CH[n]; ims = []; idx = {}; meta = []
-    def frames(s, step):
-        fs = sorted(glob.glob(f'{d}/PNG/PNG Sequences/{s}/*.png')) if d else sorted(glob.glob(f'{WAR}{s}_*.png')); return [Image.open(f).convert('RGBA') for f in fs[::step]]
-    stand = frames('Left - Walking' if not d else 'Front - Idle', 1)[0]; b = stand.getbbox(); k = H / (b[3] - b[1]); cx = (b[0] + b[2]) / 2; foot = b[3]
+    d, H = CH[n]; one = n in ('viking', 'orc', 'cave'); ims = []; idx = {}; meta = []
+    def frames(s, cut):
+        if not one: return [Image.open(f).convert('RGBA') for f in sorted(glob.glob(f'{d}/PNG/PNG Sequences/{s}/*.png'))[cut]]
+        if 'Walking' in s and not os.path.exists(f'{d}/{s}.png'): s = s.replace('Walking', 'Running'); cut = slice(None)
+        flip = not os.path.exists(f'{d}/{s}.png'); a = Image.open(f'{d}/{s.replace("Left", "Right") if flip else s}.png').convert('RGBA')
+        fr = [a.crop((x, y, x + 840, y + 720)) for y in range(0, a.height, 720) for x in range(0, a.width, 840)][cut]; return [f.transpose(Image.FLIP_LEFT_RIGHT) for f in fr] if flip else fr
+    # every view stands on its own feet, so turning round doesn't make anyone hop
+    at = {}
+    for v, q in (('f', 'Front'), ('b', 'Back'), ('l', 'Left')): b = frames(f'{q} - Idle' if not one or q != 'Left' else 'Left - Walking', slice(0, 1))[0].getbbox(); at[v] = ((b[0] + b[2]) / 2, b[3], b[3] - b[1])
+    stand = frames('Front - Idle', slice(0, 1))[0]; k = H / at['f'][2]; print(n, at)
     for key, s, step in SETS:
-        fr = frames(s, step)
+        fr = frames(s, step); cx, foot, _ = at['f' if key == 'd' else key[0]]
         if not fr: continue
         idx[key] = [len(ims), len(fr)]
         for im in fr:
             q = im.getbbox() or (0, 0, 1, 1); ims.append(small(im.crop(q), k)); meta.append([round((cx - q[0]) * k, 1), round((foot - q[1]) * k, 1)])
     o, pos = pack(ims, 2040); o.save(f'{OUT}{n}.webp', quality=88, method=4)
-    # portrait: front view (the axe warrior only has side views)
-    f = stand if d else Image.open(WAR + 'Right - Walking_000.png').convert('RGBA'); q = f.getbbox(); p = f.crop(q); p = small(p, min(1.4, 520 / p.height)); p.save(f'{OUT}p_{n}.webp', quality=90)
+    q = stand.getbbox(); p = stand.crop(q); p = small(p, min(1.4, 520 / p.height)); p.save(f'{OUT}p_{n}.webp', quality=90)
     return n, {'h': H, 'sets': idx, 'f': [[x, y, i.width, i.height, *m] for (x, y), i, m in zip(pos, ims, meta)], 'size': o.size}
 def hsv(a): return np.asarray(Image.fromarray(a, 'RGB').convert('HSV')).astype(np.float32)
 def rgb(h): return np.asarray(Image.fromarray(np.clip(h, 0, 255).astype(np.uint8), 'HSV').convert('RGB')).astype(np.float32)
@@ -74,6 +79,7 @@ if __name__ == '__main__':
     if 'tiles' in sys.argv: A = json.load(open(OUT + 'art.json')); A['tiles'] = tiles(); json.dump(A, open(OUT + 'art.json', 'w'), separators=(',', ':')); sys.exit()
     os.makedirs(OUT, exist_ok=True)
     with ProcessPoolExecutor(4) as ex: C = dict(ex.map(char, CH))
+    if 'chars' in sys.argv: A = json.load(open(OUT + 'art.json')); A['ch'] = C; json.dump(A, open(OUT + 'art.json', 'w'), separators=(',', ':')); print({k: v['size'] for k, v in C.items()}); sys.exit()
     P = [(os.path.basename(f).split('_')[-1][:-4].replace('Prop - ', '').replace('prop - ', '').lower().replace(' ', '_'), f, .8) for f in sorted(glob.glob(B + 'summer/PNG/*rop - *.png'))]
     P += [(k + str(l), f'{TOW}Watchtower and Magic Tower_{n} - Level {l}.png', .8) for k, n in (('curse', 'Debuff Magic Tower'), ('heal', 'Heal Magic Tower'), ('brick', 'Brick Watchtower'), ('wood', 'Wooden Watchtower')) for l in (2, 3, 4)]
     F = [(f'{a.lower()}_{b.lower()}{i}', f, .42) for a in ('Fire', 'Water') for b in ('Arrow', 'Ball', 'Spell') for i, f in enumerate(sorted(glob.glob(f'{B}water-and-fire/{a} {b}/PNG/*.png'))[:8])] + [(f'i_{a.lower()}_{b.lower()}', f'{B}water-and-fire/Icons/PNG/Icons_{a} {b}.png', .2) for a in ('Fire', 'Water') for b in ('Arrow', 'Ball', 'Spell')]

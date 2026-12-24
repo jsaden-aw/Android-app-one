@@ -17,7 +17,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 ## What's in it
 
 - **World:** 170 areas in 12 regions with 3 towns, open from the start. Waystones, a world map and automatic walking.
-- **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker and Mimic, 12 spells each. Level cap 100.
+- **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker and Mimic, 12 spells each. Levels 1 to 50.
 - **Story:** a 52-part main quest in 12 chapters, 8 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
 - **Boss dice:** 12 dungeons, each with a boss that can drop its own die. Dice change how you fight, and you unlock up to 6 slots.
 - **Professions:** Woodcutter, Miner, Herbalist, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100.
@@ -44,7 +44,7 @@ node tools/play.mjs tale main               # plays the main story, or side stor
 node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/track.mjs                        # quest arrows and turn-order portraits
-node tools/extra.mjs errands|lose|save|sizes
+node tools/extra.mjs errands|lose|save|sizes|half
 ```
 
 Characters, tiles and effects are from CraftPix packs. Fonts: Pirata One and Alegreya Sans (OFL).

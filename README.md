@@ -21,7 +21,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Story:** a 52-part main quest in 12 chapters, 8 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
 - **Boss dice:** 12 dungeons, each with a boss that can drop its own die. Dice change how you fight, and you unlock up to 6 slots.
 - **Professions:** Woodcutter, Miner, Herbalist, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100.
-- **Comfort:** undo a move, danger view, 1 to 3 times speed, auto-fight, gather all, wear best, several heroes, three difficulties.
+- **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, 1 to 3 times speed, auto-fight, gather all, wear best, several heroes, three difficulties.
 
 ## Building
 
@@ -43,6 +43,7 @@ node tools/play.mjs open viking squid       # plays the opening with real taps (
 node tools/play.mjs tale main               # plays the main story, or side stories by name
 node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
+node tools/track.mjs                        # quest arrows and turn-order portraits
 node tools/extra.mjs errands|lose|save|sizes
 ```
 

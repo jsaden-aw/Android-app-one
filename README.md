@@ -1,9 +1,9 @@
 # Rolling Bones
 
-A solo, dice-driven party RPG for Android. Tabletop rules, side-view turn-based battles, and companions who remember what you did.
+A single-player, isometric tactics RPG for Android: one hero, an open coast, and turn-based fights on a grid.
 
-![Title](docs/title.png)
-![A battle](docs/fight.png)
+![Exploring](docs/world.png)
+![A fight](docs/fight.png)
 
 ## Install on a phone
 
@@ -11,30 +11,35 @@ A solo, dice-driven party RPG for Android. Tabletop rules, side-view turn-based 
 2. Open it and allow installs from your browser when Android asks.
 3. Play in landscape. It works offline and asks for no permissions.
 
-Needs Android 7 or newer, with an up-to-date Android System WebView. It installs beside *Carillon*, the earlier game, which is still in this repository's history.
+Needs Android 7 or newer, with an up-to-date Android System WebView. Version 2 replaces the party RPG that was version 1, which is still in this repository's history along with the earlier game, *Carillon*.
 
 ## What's in it
 
-- **Hero creation:** Berserker, Rogue, Hexer or Mud Priest, each with 5 skills, plus a name, colours, a past, and standard or rolled (4d6) abilities.
-- **Tutorial:** walking, talking, a first skill check and a coached first fight.
-- **Battles:** d20 against armour, saving throws, advantage, critical hits, death saves, and one action plus one bonus action a turn.
-- **Story:** 5 places, 3 companions with approval, and choices settled by talking, dice or force. Three endings.
+- **World:** 30 joined areas in 6 regions plus a village, open from the start. Waystones for fast travel.
+- **Fights:** AP and MP, range, line of sight, area spells, pushing into obstacles, traps, burning ground, totems and invisibility.
+- **Classes:** Berserker, Trickster, Hexer and Mud Priest, 8 spells each with 5 ranks. Level cap 30.
+- **Loot:** 7 slots, 6 gear sets, 4 rarities, gathering and crafting.
+- **To do in any order:** 5 dungeons with bosses, 11 errands, endless bounties, and a bestiary.
 
 ## Building
 
-The art comes from licensed packs, so neither the packs nor the sheets made from them are stored here.
-
 ```
 npm install
-python3 tools/pack.py <packs> <axe-warrior frames> <unzipped towers PNG>   # writes www/a
-node tools/build.mjs
-KS=/path/to/your.keystore bash tools/apk.sh
+node tools/build.mjs                        # bundles src/ into www/
+KS=your.keystore KSPASS=... tools/apk.sh    # builds and signs dist/RollingBones.apk (needs the Android SDK tools)
 ```
 
-`<packs>` needs folders named `goblin`, `pirate`, `water-and-fire` and `summer`, one per unzipped pack.
+`tools/pack.py` makes the sheets in `www/a` from the original art packs.
 
-Checks (`NODE_PATH` must point to a Playwright install): `tools/bal.sh` for balance, `tools/maps.mjs` for reachability, `tools/play.mjs <class> <style>` for a full playthrough, and `tools/extra.mjs lose|sizes|screens`.
+## Checking
 
-## Credits
+```
+node tools/sim.mjs 40 field                 # win rates in ordinary fights
+node tools/sim.mjs 40 dun                   # win rates in dungeons
+node tools/world.mjs                        # every area is joined up and has room to fight
+node tools/play.mjs viking start            # plays the opening with real taps (needs Playwright)
+node tools/play.mjs viking 3                # plays a dungeon, 0 to 4
+node tools/extra.mjs errands|lose|save|sizes
+```
 
-Characters, tiles, towers and magic effects: CraftPix.net packs, under the [CraftPix licence](https://craftpix.net/file-licenses/). Fonts: Pirata One and Alegreya Sans, SIL Open Font License. Music and sounds are generated in code.
+Characters, tiles and effects are from CraftPix packs. Fonts: Pirata One and Alegreya Sans (OFL).

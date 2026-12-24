@@ -1,6 +1,4 @@
 node_modules/
 build/
-# game art made from licensed packs is not published
-www/
 # the private signing key must never be published
 *.keystore

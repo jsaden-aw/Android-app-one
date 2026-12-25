@@ -1,6 +1,6 @@
 # Rolling Bones
 
-A single-player, isometric tactics RPG for Android: nine heroes, one out at a time, two islands to roam, and turn-based fights on a grid.
+A single-player, isometric tactics RPG for Android: ten heroes, up to three followers, three lands to roam, and turn-based fights on a grid.
 
 ![Exploring](docs/world.png)
 ![A fight](docs/fight.png)
@@ -16,13 +16,15 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 
 ## What's in it
 
-- **World:** two islands of open country, 187 areas in all, plus the rooms of 18 dungeons. The first is for levels 1 to 50, the Far Shore across the sea for 50 to 75. Waystones, a world map and automatic walking.
-- **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker, Mimic and Assassin, 14 spells each. Levels 1 to 75.
-- **Story:** a 78-part main quest in 18 chapters, 12 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
-- **Heroes:** one save holds all nine classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
+- **World:** three lands of open country, 272 areas in all, plus the rooms of 24 dungeons. The Isle of Owing is for levels 1 to 50, the Far Shore for 50 to 75, and the Long Odds for 75 to 100. Waystones, a world map and automatic walking.
+- **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker, Mimic, Assassin and Ranger, 16 spells each. Every spell has five ranks, and every rank changes what it does: further pushes, longer jumps, more range, lower costs, stronger curses. Levels 1 to 100.
+- **Story:** a 104-part main quest in 24 chapters, 15 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
+- **Heroes:** one save holds all ten classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
+- **Followers:** from level 50 another of your heroes can fight beside you, and a second from 75. You play their turns or put them on Auto.
+- **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
-- **Boss dice:** 18 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 7 slots.
+- **Boss dice:** 24 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **Professions:** Woodcutter, Miner, Herbalist, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100.
 - **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-fight, auto-gather for mastered jobs, wear best, three difficulties.
@@ -48,6 +50,7 @@ node tools/play.mjs tale main               # plays the main story, or side stor
 node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps
+node tools/late.mjs crew|sea|high           # followers, the third land, the High Tables
 node tools/track.mjs                        # quest arrows and turn-order portraits
 node tools/extra.mjs errands|lose|save|sizes|half|far|dice
 ```

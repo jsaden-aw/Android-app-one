@@ -1,8 +1,8 @@
 // The main quest: twelve chapters, one for each part of the island. It opens nothing and locks nothing, so it can be followed, paused or skipped.
 // step: g goal · to who hears about it (none: it moves on by itself) · t what is said [speaker, line] · w the reminder while it's open
 // goals: talk [npc] · find [zone, which screen, what you see, ambush] · zone [zone, n] · kill [kind, n] · bring [material, n] · boss [dungeon] · champ [zone, n]
-import { CHAPTERS2, MAIN2 } from './far.js';
-export const CHAPTERS = ['Overboard', 'Something in the Hedge', 'Red Paint', 'The Good Years', 'Low Places', 'Glass and Sand', 'Older Than Money', 'The Captain’s Side of It', 'The Man Who Wouldn’t Die', 'Every Version of You', 'What the Fire Keeps', 'Entry Four Thousand and Eleven', ...CHAPTERS2];
+import { CHAPTERS2, MAIN2 } from './far.js'; import { CHAPTERS3, MAIN3 } from './last.js';
+export const CHAPTERS = ['Overboard', 'Something in the Hedge', 'Red Paint', 'The Good Years', 'Low Places', 'Glass and Sand', 'Older Than Money', 'The Captain’s Side of It', 'The Man Who Wouldn’t Die', 'Every Version of You', 'What the Fire Keeps', 'Entry Four Thousand and Eleven', ...CHAPTERS2, ...CHAPTERS3];
 const E = 'elder';
 export const MAIN = [
   // 1
@@ -70,7 +70,7 @@ export const MAIN = [
   { c: 11, lv: 48, g: ['find', 'D', 5, 'A single desk on an empty shore. On it: a pen, a die with every side blank, and a note.<br><br><i>“You left this. Double or nothing? — T.”</i><br><br>You take the die and leave the pen.', ['collector', 'scribe', 'tally', 'mimic']], w: 'Find the last form, down in the Red Column.', t: [[null, 'A blank die. It hasn’t decided yet. Neither has he.']] },
   { c: 11, lv: 50, g: ['boss', 11], to: E, w: 'The Counting House is open. The Tallyman has laid the table for two.', t: [[E, 'You came back. You came back and you <b>know my name</b>. Say it again.'], [E, 'Hobb. Yes. That’s right. That’s right.'], [E, 'Sit. There’s soup. There’s always going to be soup.']], coin: 25000, item: ['hat', 11, 3] },
   // 13 to 18: the Far Shore
-  ...MAIN2];
+  ...MAIN2, ...MAIN3];
 export const TALLY = MAIN.findIndex(q => q.g[0] === 'boss' && q.g[1] === 11);
 // what each burned page gives back
 export const MEMORY = ['A tall desk. Ink on your fingers. Somebody teaching you to hold a pen, patiently.', 'A door in a field. You, giggling, hammering in the last hinge at three in the morning.', 'The Tallyman, laughing at something you said. It’s a nice laugh. That’s the awful part.', 'A long summer, three chairs and one window, broken by an extremely good card trick.', 'A table with a village on the other side of it. You look at the dice. You look at Hobb. You drop them on purpose.', 'A mirror, and a promise made to it: next time, further.', 'Three lanterns in a row. You’re lighting the first. You’re crying, but you’re quick about it.', 'A purse of coins, pushed across to a pirate. “Wreck it here,” you say. “Mind the rocks. Mind the others. Don’t mind me.”', 'Snow, and an old king telling you a secret, and both of you laughing until it hurts.', 'Every time you’ve ever lost. It doesn’t feel like losing any more. It feels like practice.', 'Your own name. All of it. It’s a good one.'];

@@ -1,5 +1,5 @@
 // Long side stories: several steps each, across several parts of the island. Same step format as the main quest in story.js.
-import { CALLINGS } from './callings.js';
+import { CALLINGS } from './callings.js'; import { SAGAS2 } from './far.js';
 export const SAGAS = {
   door: { npc: 'miller', n: 'The Door That Got Away', steps: [
     { lv: 5, g: ['find', 'M', 7, 'Drag marks in the barley, a doormat, and a goblin having a very bad time with a wheelbarrow.<br><br>“It’s not a door,” it says, standing in front of the door.', ['thief', 'thief']], to: 'miller', ask: 'My door’s been seen. Moving. I want it back, and I want it back <b>before winter</b>.', w: 'Follow the drag marks through Windmill Fields.', t: [['miller', 'They sold it on? To raiders? What do raiders want with a front door?']] },
@@ -54,4 +54,4 @@ export const SAGAS = {
     { lv: 47, g: ['kill', 'scribe', 6], to: 'clerk', w: 'Six Ink Scribes are holding up the paperwork. On purpose.', t: [['clerk', 'It’s moving! It’s been in that tray since before I was born. I was born in that tray.']] },
     { lv: 48, g: ['champ', 'D', 1], to: 'clerk', w: 'Human Resources is a champion, somewhere on the Ledger Coast.', t: [['clerk', 'You <b>beat</b> Human Resources. I didn’t know that you could. They never tell you that you can.']] },
     { lv: 48, g: ['find', 'D', 3, 'A small window in a very long wall. A hand comes out. You give it the form. It stamps it, waves, and closes the window.<br><br>The wall falls down.', ['tally', 'collector', 'mimic', 'scribe']], to: 'clerk', w: 'Hand the form in at the last window.', t: [['clerk', 'That’s it? I’m out? What’s that noise?'], ['clerk', 'Birds. Right. Right. I think I’ll go and stand near some. Take my badge. It opens <b>everything</b>.']], item: ['amulet', 11, 3], coin: 12000 }] } };
-Object.assign(SAGAS, CALLINGS);
+Object.assign(SAGAS, SAGAS2, CALLINGS);

@@ -1,0 +1,7 @@
+// Pictures of places: node tools/view.mjs <out prefix> <map id>...   ("d12-3" is a dungeon room)
+import { open } from './drive.mjs'; import { hero } from './sim.mjs'; import { stats, DUN } from '../src/data.js'; import { TOWN } from '../src/gen.js';
+const [out, ...ids] = process.argv.slice(2), h = hero(process.env.CLS || 'assassin', 60); Object.assign(h, { tint: '', name: 'Ruk', xp: 0, free: 0, sp: 0, dice: {}, pouch: [] }); h.hp = stats(h).hp; const dn = {};
+const T = await open({ w: 915, h: 412, dpr: 1.5, speed: 12, root: process.env.ROOT || 'www', save: { v: 4, soft: 1, diff: 1, h, coin: 90000, bag: [], res: { wood: 40, stone: 40, herb: 9 }, map: TOWN, pos: null, seen: { [TOWN]: 1 }, stones: [TOWN], home: TOWN, q: {}, done: { elder: 1 }, beast: {}, boss: {}, potion: 1, tut: 1, sailed: 1, farm: { house: 3, farm: 2, livestock: 4, quarry: 1 }, st: { fights: 0, wins: 0, chests: 0, crafts: 0, best: 0 }, bounty: null, mq: { s: 50, n: 0 }, sg: { c_assassin: { s: 0, n: 0 } }, luck: {}, jobs: {}, dust: 0 } });
+await T.tap('[data-a=go]'); await T.settle(); let i = 0;
+for (const id of ids) { await T.ev(id => { if (id[0] === 'd') __b.S.g.dn = { id: +id.slice(1).split('-')[0], room: +id.split('-')[1], back: '16,5', at: [12, 11], mobs: null, clear: 0 }; return __b.G.enter(id, null); }, id); await T.wait(500); await T.shot(`${out}${i++}.png`); }
+console.log(T.errs?.length ? T.errs : 'ok', i); await T.close?.(); process.exit(0); void DUN; void dn;

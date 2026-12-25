@@ -1,6 +1,6 @@
 # Rolling Bones
 
-A single-player, isometric tactics RPG for Android: eight heroes, one out at a time, a big open island, and turn-based fights on a grid.
+A single-player, isometric tactics RPG for Android: nine heroes, one out at a time, two islands to roam, and turn-based fights on a grid.
 
 ![Exploring](docs/world.png)
 ![A fight](docs/fight.png)
@@ -16,15 +16,16 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 
 ## What's in it
 
-- **World:** 170 areas in 12 regions with 3 towns, open from the start. Waystones, a world map and automatic walking.
-- **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker and Mimic, 12 spells each. Levels 1 to 50.
-- **Story:** a 52-part main quest in 12 chapters, 8 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
-- **Heroes:** one save holds all eight classes. Swap any time outside a fight. Bag, coins, dice, jobs and quests are shared, worn gear isn't, and each class has its own story.
+- **World:** two islands of open country, 187 areas in all, plus the rooms of 18 dungeons. The first is for levels 1 to 50, the Far Shore across the sea for 50 to 75. Waystones, a world map and automatic walking.
+- **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker, Mimic and Assassin, 14 spells each. Levels 1 to 75.
+- **Story:** a 78-part main quest in 18 chapters, 12 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
+- **Heroes:** one save holds all nine classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
-- **Boss dice:** 12 dungeons, each with a boss that can drop its own die. Dice change how you fight, and you unlock up to 6 slots.
+- **Boss dice:** 18 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 7 slots.
+- **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **Professions:** Woodcutter, Miner, Herbalist, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100.
-- **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, 1 to 3 times speed, auto-fight, auto-gather for mastered jobs, wear best, three difficulties.
+- **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-fight, auto-gather for mastered jobs, wear best, three difficulties.
 
 ## Building
 
@@ -48,7 +49,7 @@ node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps
 node tools/track.mjs                        # quest arrows and turn-order portraits
-node tools/extra.mjs errands|lose|save|sizes|half
+node tools/extra.mjs errands|lose|save|sizes|half|far|dice
 ```
 
 Characters, tiles and effects are from CraftPix packs. Fonts: Pirata One and Alegreya Sans (OFL).

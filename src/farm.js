@@ -4,7 +4,7 @@ const tier = () => Math.max(0, SETLV.filter(l => l <= topLv()).length - 1), mat 
 export const PLOTS = {
   house: { n: 'House', art: 'v_brick_house', t: ['Rest here and heal in full', 'A forge of your own', 'Sleep well: +20% XP for 6 fights', 'Sleep very well: +30% XP for 10 fights'] },
   farm: { n: 'Farm', art: 'v_farm', y: L => ({ [mat('herb', T())]: 4 * L, ...(L > 1 ? { [mat('wood', T())]: 2 * L } : {}) }) },
-  livestock: { n: 'Barn', art: 'v_livestock', y: L => ({ [SETZ[tier()]]: 2 * L }) },
+  livestock: { n: 'Barn', art: 'v_livestock', y: L => ({ [SETZ[tier()]]: 2 * L, ...(L > 1 ? { [mat('hide', T())]: 2 * L, [mat('meat', T())]: 2 * L } : {}) }) },
   quarry: { n: 'Quarry', art: 'v_quarry', y: L => ({ [mat('stone', T())]: 4 * L, ...(L > 2 ? { dust: L * (4 + T() * 2) } : {}) }) },
   water_resources: { n: 'Still House', art: 'v_water_resources', y: L => ({ potion: 1 + L }) } };
 const COST = [[400, 0, 10], [4000, 1, 14], [20000, 2, 18], [60000, 4, 22]], lv = k => S.g.farm[k] || 0, price = k => { const [c, t, n] = COST[lv(k)] || []; return c && { coin: c, [mat('wood', t)]: n, [mat('stone', t)]: n }; };

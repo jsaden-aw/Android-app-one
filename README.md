@@ -20,13 +20,17 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker, Mimic, Assassin and Ranger, 16 spells each. Every spell has five ranks, and every rank changes what it does: further pushes, longer jumps, more range, lower costs, stronger curses. Levels 1 to 100.
 - **Story:** a 104-part main quest in 24 chapters, 15 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
 - **Heroes:** one save holds all ten classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
-- **Followers:** from level 50 another of your heroes can fight beside you, and a second from 75. You play their turns or put them on Auto.
+- **Roles:** every class has its own job, a passive nobody else has, and team spells: a Bruiser, a Saboteur, a Curser, a Healer, a Bomber, a Mover, a Summoner, a Protector, a Striker and a Sharpshooter.
+- **Followers:** a quest at level 25 lets another of your heroes fight beside you, and a second joins at 75. You play their turns or put them on Auto.
 - **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
 - **Boss dice:** 24 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
-- **Professions:** Woodcutter, Miner, Herbalist, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8.
+- **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares.
+- **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
+- **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.
+- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8.
 - **Auto-fight:** Aggressive, Balanced or Defensive, remembered for each hero.
 - **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-gather for mastered jobs, wear best, three difficulties.
 
@@ -57,6 +61,7 @@ node tools/play.mjs tale main               # plays the main story, or side stor
 node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps
+node tools/duo.mjs quest|ambush|old            # the level 25 quest, ambushes, older saves
 node tools/late.mjs crew|sea|high           # followers, the third land, the High Tables
 node tools/auto.mjs 10 all bold,even,safe   # how each class fights on Auto
 node tools/style.mjs                        # auto-fight styles, handmade gear, the spell bar

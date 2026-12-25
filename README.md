@@ -14,6 +14,7 @@ Packs used for the 51-75 zone of Rolling Bones (version 4.0). The game itself is
 | `craftpix-net-176111` Tribal Warrior Bosses | 3 characters with full front, back and side animation. In the "Pack 3" draft release | Used in 4.0 |
 | `craftpix-net-218811` Medieval Bandits | 3 characters with full front, back and side animation. In the "Pack 3" draft release | Used in 4.0 |
 | `craftpix-net-643385` Fantasy Boss Creatures | Boar King, Devil Leader and Shaman King with full animation. In the "Pack 4" release | Used in 4.0 |
+| `craftpix-net-619226` Forest Ranger | 3 characters, 17 animations each, one three-quarter view (no back view). In the "Pack 5" release | Not used yet |
 
 Older packs (goblins, pirates, magic, summer tiles) are in the "Packs" draft release.
 Licence: https://craftpix.net/file-licenses/

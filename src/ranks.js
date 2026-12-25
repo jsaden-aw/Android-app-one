@@ -14,7 +14,7 @@ export const UP = {
   club: 'crit10|steal15|d15|per1', mud: 'r1|mpx1|d15|ap1', balm: 'heal15|ap1|clean|cd1', belch: 'push1|r1|deb15|ap1', stone: 'life1|td25|cd1|life2 td25', mire: 'turns1|mpx1|ap1|area1', skin: 'bres8|cd1|bt1|clean', flood: 'mpx1|push1|cd1|steal25',
   boulder: 'push1|r1|mpx1|per1', golem: 'hp25|td25|cd2|max1', spring: 'heal15|clean|cd1|spow40', tide: 'push1|steal20|cd1|area1', toads: 'mpx1|r1|cd1|deb20', mother: 'heal15|shield8|clean|cd1', mossg: 'hp25|td25|cd2|hp25', deluge: 'd10|steal15|cd1|push2',
   // Corsair
-  cut1: 'crit10|mpgain1|d15|per1', pistol: 'r1|crit10|d15|ap1', boot: 'push1|ap1|mpx1|push1', swing: 'r1|spow20|cd1|ap1', keg: 'd15|r1|mpx1 cd1|area1', grape: 'push1|r1|per1|area1', orders: 'pow20|bmp1|cd1|bap1', volley: 'd10|push1|cd1|line0',
+  cut1: 'crit10|mpgain1|d15|per1', pistol: 'r1|crit10|d15|ap1', boot: 'push1|ap1|mpx1|push1', swing: 'r1|spow20|cd1|ap1', keg: 'd15|max1|r1 mpx1|area1', grape: 'push1|r1|per1|area1', orders: 'pow20|bmp1|cd1|bap1', volley: 'd10|push1|cd1|line0',
   flash: 'apx1|deb10|cd1|area:disc1', hire: 'hp25|td25|cd2|max1', chain: 'd10|r1|cd1|area1', cannon: 'd10|r2|cd1|area1', board: 'steal25|push1|crit15|cd1', fleet: 'd10|push2|cd1|r2', parrots: 'd10|deb20|cd1|apx1', broad: 'push1|burn6|cd1|crit20',
   // Deepcaller
   lash: 'r1|steal15|d15|per1', inkb: 'r1|mpx1|d15|ap1', reel: 'r1|pull2|cd1|line0', scald: 'r1|burn3|per1|area1', fog: 'r1|apx1|deb15|ap1', jet2: 'push1|r1|per1|line0', tideswap: 'r2|ap1|cd1|guard10', whirlp: 'suck1|mpx1|cd1|area1',

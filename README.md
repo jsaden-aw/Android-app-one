@@ -38,6 +38,10 @@ node tools/build.mjs                        # bundles src/ into www/
 KS=your.keystore KSPASS=... tools/apk.sh    # builds and signs dist/RollingBones.apk (needs the Android SDK tools)
 ```
 
+Every creature has a resistance or a weakness for each element (`src/data.js`): ordinary ones within 50%, champions up to 75%, and bosses more the deeper you go. The Corsair's powder kegs are set down, grow each turn, can be shoved about, and are blown up with Light the Fuse or a gun (`kegs`, `chain` and `explode` in `src/fight.js`).
+
+Towns also have a shop and an inn to walk into, and the homestead's house has an inside that grows with it (`src/rooms.js`, `src/inns.js`). `tools/furniture.py` draws the beds and counters, and `tools/house.mjs` uses every room with real taps.
+
 Every town has a second street, Craft Row, with a building to walk into for each craft (`src/rooms.js`; ids `c1,4` and `h1,4:smith`). `tools/pack7.py` turns the pixel art furniture into smooth cartoon props with `tools/smooth.py`, and `tools/row.mjs` walks into every workshop.
 
 `tools/pack.py` makes the sheets in `www/a` from the original art packs.

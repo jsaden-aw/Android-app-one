@@ -32,6 +32,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Edges:** stepping or being pushed onto the outermost squares costs health, MP or AP depending on the region. So does starting a turn there from round two. It works on monsters too.
 - **Dodge and Lock:** walking away from somebody next to you is a d20 roll of your Dodge against their Lock. Fail and you lose half your MP and 1 AP. Jumps, dashes and invisibility always get away.
 - **Difficulty:** every level between two fighters is worth 5% damage each way, and bosses are walls: gear up, or outplay them.
+- **Combat log:** the last few spells and their damage show in the corner, with the whole fight behind the Log button.
 - **Challenges:** most fights come with one or two dares, such as winning without touching the edge. Each one met pays extra XP, coins and drops.
 - **Achievements:** 67 goals that pay coins and renown. Every 100 renown is 1% more XP and coins for every hero, and some give a title.
 - **Hunting:** hares, grouse, foxes, deer and boars roam the wild. Shoot when the closing ring meets the gold one.
@@ -40,7 +41,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares.
 - **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
 - **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.
-- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8.
+- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8. Meals and elixirs are made ten at a time, go in the bag, and each lasts one fight.
 - **Auto-fight:** Aggressive, Balanced or Defensive, remembered for each hero.
 - **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-gather for mastered jobs, wear best, three difficulties.
 

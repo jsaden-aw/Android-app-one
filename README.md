@@ -38,6 +38,8 @@ node tools/build.mjs                        # bundles src/ into www/
 KS=your.keystore KSPASS=... tools/apk.sh    # builds and signs dist/RollingBones.apk (needs the Android SDK tools)
 ```
 
+Every town has a second street, Craft Row, with a building to walk into for each craft (`src/rooms.js`; ids `c1,4` and `h1,4:smith`). `tools/pack7.py` turns the pixel art furniture into smooth cartoon props with `tools/smooth.py`, and `tools/row.mjs` walks into every workshop.
+
 `tools/pack.py` makes the sheets in `www/a` from the original art packs.
 
 ## Checking

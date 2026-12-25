@@ -1,0 +1,5 @@
+// Pictures of the towns, Craft Rows and workshops: node tools/rooms.mjs <folder> <id> <id> ...
+import { open } from './drive.mjs'; import { hero } from './sim.mjs'; import { stats } from '../src/data.js'; import { TOWN } from '../src/gen.js'; const [dir, ...ids] = process.argv.slice(2);
+const h = hero('viking', 20); Object.assign(h, { tint: '', name: 'Ruk', xp: 0, free: 0, sp: 0 }); h.hp = stats(h).hp;
+const T = await open({ save: { v: 4, soft: 1, diff: 1, h, coin: 90000, bag: [], res: { wood: 90, stone: 90, herb: 90, B: 90 }, map: TOWN, pos: null, seen: { [TOWN]: 1 }, stones: [TOWN], home: TOWN, q: {}, done: { elder: 1, dilly: 1, karl: 1 }, beast: {}, boss: {}, potion: 1, tut: 1, st: { fights: 0, wins: 0, chests: 0, crafts: 0, best: 0 }, bounty: null, mq: { s: 1, n: 0 }, sg: {}, luck: {}, jobs: {}, dust: 0 }, speed: 1, dpr: 1.5, w: 860, h: 400 });
+await T.tap('[data-a=go]'); await T.wait(300); await T.settle(); for (const [i, id] of ids.entries()) { await T.ev(id => __b.G.enter(id, null), id); await T.wait(1700); await T.shot(`${dir}/r${i}.png`); } console.log(T.errs); await T.close(); process.exit(0);

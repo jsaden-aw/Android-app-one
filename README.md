@@ -25,6 +25,7 @@ Packs used in Rolling Bones. The game itself is on `main`.
 | `craftpix-919731` Dark Oracles | 3 oracles, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
 | `craftpix-935193` Necromancers | 3 necromancers, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
 | `craftpix-net-788364` Slime Mobs | Pixel art slimes. In the "Pack 6" release | Not used: pixel art clashes with the rest |
+| Pack 7: `craftpix-net-692491` glassblower's workshop, `craftpix-net-477438` chapel | Pixel art. Furniture, forge, walls and statues are redrawn smooth and used inside the workshops (5.2). Buildings and people not used |
 
 Older packs (goblins, pirates, magic, summer tiles) are in the "Packs" draft release.
 Licence: https://craftpix.net/file-licenses/

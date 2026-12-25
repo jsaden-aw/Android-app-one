@@ -1,6 +1,6 @@
 # Art packs
 
-Packs used for the 51-75 zone of Rolling Bones (version 4.0). The game itself is on `main`.
+Packs used in Rolling Bones. The game itself is on `main`.
 
 | Pack | Contents | Status |
 | --- | --- | --- |
@@ -14,7 +14,17 @@ Packs used for the 51-75 zone of Rolling Bones (version 4.0). The game itself is
 | `craftpix-net-176111` Tribal Warrior Bosses | 3 characters with full front, back and side animation. In the "Pack 3" draft release | Used in 4.0 |
 | `craftpix-net-218811` Medieval Bandits | 3 characters with full front, back and side animation. In the "Pack 3" draft release | Used in 4.0 |
 | `craftpix-net-643385` Fantasy Boss Creatures | Boar King, Devil Leader and Shaman King with full animation. In the "Pack 4" release | Used in 4.0 |
-| `craftpix-net-619226` Forest Ranger | 3 characters, 17 animations each, one three-quarter view (no back view). In the "Pack 5" release | Not used yet |
+| `craftpix-net-619226` Forest Ranger | 3 characters, 17 animations each, one three-quarter view (no back view). In the "Pack 5" and "Pack 6" releases | Used in 5.0 |
+| `craftpix-891123` Golems | 3 golems, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-140672` Skeleton Warriors | 3 skeletons, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-166787` Skeleton Crusaders | 3 skeletons, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-168163` Monster Enemies | flying and walking creatures, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-484869` Minotaurs, tiny style | 3 minotaurs, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-534656` Minotaurs, chibi | 3 minotaurs, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-905641` Zombie Villagers | 3 zombies, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-919731` Dark Oracles | 3 oracles, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-935193` Necromancers | 3 necromancers, one three-quarter view. In the "Pack 6" release | Used in 5.0 |
+| `craftpix-net-788364` Slime Mobs | Pixel art slimes. In the "Pack 6" release | Not used: pixel art clashes with the rest |
 
 Older packs (goblins, pirates, magic, summer tiles) are in the "Packs" draft release.
 Licence: https://craftpix.net/file-licenses/

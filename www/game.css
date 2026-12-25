@@ -72,3 +72,7 @@ nav{display:flex;gap:.4rem;margin-bottom:.6rem}nav button{flex:1;padding:.35rem 
 .pty .pr{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0 .5rem}.pty .btn small{display:block;font-size:.72rem;opacity:.85}
 .spr .got{color:#a8f0b0}.spr .nx{color:var(--gold)}
 .stp{display:grid;grid-template-columns:repeat(10,1fr);gap:.3rem;margin:.4rem 0}.stp button{min-height:2.7rem;border-radius:.4rem;background:rgba(0,0,0,.3);font-weight:800;border:2px solid transparent}.stp button.on{border-color:var(--gold);background:rgba(255,207,90,.2)}.tdie{width:3rem;height:3rem}
+
+.modes{position:absolute;right:max(.6rem,env(safe-area-inset-right));top:3.1rem;width:17rem;display:grid;gap:.3rem;padding:.45rem;background:#1d1838f5;border:2px solid var(--gold);border-radius:.6rem;pointer-events:auto;z-index:6}.modes[hidden]{display:none}.modes button{text-align:left;padding:.4rem .7rem;border-radius:.4rem;background:rgba(255,255,255,.07);line-height:1.15}.modes b,.modes small{display:block}.modes small{opacity:.8}.modes .on{background:#5a4a1c;outline:2px solid var(--gold)}
+.ico.mk{position:relative;box-shadow:0 0 .45rem var(--q)}.ico.mk::after{content:"★";position:absolute;right:-.28rem;top:-.42rem;font-size:1rem;font-style:normal;line-height:1;color:#ffd75a;text-shadow:0 0 2px #000,0 0 3px #000}.by{color:var(--gold)}
+.fsh{display:flex;gap:.45rem;align-items:center;margin:.2rem 0 .6rem;flex-wrap:wrap}.fsh .btn{line-height:1.1}.fsh .btn small{display:block;font-size:.8rem;opacity:.85}.fsh .on{outline:2px solid var(--gold)}

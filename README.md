@@ -26,8 +26,9 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
 - **Boss dice:** 24 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
-- **Professions:** Woodcutter, Miner, Herbalist, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100.
-- **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-fight, auto-gather for mastered jobs, wear best, three difficulties.
+- **Professions:** Woodcutter, Miner, Herbalist, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8.
+- **Auto-fight:** Aggressive, Balanced or Defensive, remembered for each hero.
+- **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-gather for mastered jobs, wear best, three difficulties.
 
 ## Building
 
@@ -51,6 +52,8 @@ node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps
 node tools/late.mjs crew|sea|high           # followers, the third land, the High Tables
+node tools/auto.mjs 10 all bold,even,safe   # how each class fights on Auto
+node tools/style.mjs                        # auto-fight styles, handmade gear, the spell bar
 node tools/track.mjs                        # quest arrows and turn-order portraits
 node tools/extra.mjs errands|lose|save|sizes|half|far|dice
 ```

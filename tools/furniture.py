@@ -37,6 +37,10 @@ def counter(kind):
     if kind == 'bar': s.mug(-1.1, 0, .86); s.mug(-.8, .06, .86); s.bottle(.55, -.06, .86, '#5ab86a'); s.bottle(.85, .02, .86, '#d8553a'); s.mug(1.15, .08, .86)
     else: s.bottle(-1.12, -.02, .86, '#e8483a'); s.bottle(-.84, .04, .86, '#e8483a'); s.coins(.1, .08, .86, 4); s.coins(.38, .02, .86, 2); s.bottle(1.05, .02, .86, '#5a9ae0')
     return s.out()
-L = {'j_bed': bed('#c8453a', '#8f2f38', '#ffcf5a'), 'j_bed2': bed('#3f78b8', '#2c5288', '#d8ecff'), 'j_bed3': bed('#4a9a5a', '#2f6b46', '#ffe9b0'), 'j_bar': counter('bar'), 'j_counter': counter('shop')}
-o, pos = P.pack(list(L.values()), 700); o.save(P.OUT + 'props4.webp', quality=92, method=4); A = json.load(open(P.OUT + 'art.json')); A['props'].update({k: [*p, *i.size, 4, 10 if 'bed' in k else 38] for (k, i), p in zip(L.items(), pos)}); json.dump(A, open(P.OUT + 'art.json', 'w'), separators=(',', ':'))
+def mirror():
+    s = Pic(); W = ('#d9a066', '#8a5836', '#a8713f'); s.box(-.34, -.5, 0, .2, -.38, .12, *W); s.box(-.34, .38, 0, .2, .5, .12, *W); s.box(-.16, -.46, .1, -.02, .46, 1.92, '#ffcf5a', '#9a5a2a', '#c9853f')
+    q = lambda y, z: s.p(-.02, y, z); s.poly([q(-.34, .26), q(-.34, 1.76), q(.34, 1.76), q(.34, .26)], '#9fd0ea', 2.2); s.poly([q(.3, .3), q(.3, .82), q(-.3, 1.3), q(-.3, .3)], '#83b8dc', 0); s.poly([q(.24, 1.1), q(.24, 1.34), q(-.08, 1.68), q(-.24, 1.68)], '#e8f8ff', 0)
+    a, b = s.p(-.09, 0, 2.0); s.d.ellipse([a - 11 * Z, b - 9 * Z, a + 11 * Z, b + 9 * Z], fill=INK); s.d.ellipse([a - 8 * Z, b - 6.4 * Z, a + 8 * Z, b + 6.4 * Z], fill='#e8483a'); s.d.ellipse([a - 5 * Z, b - 4.6 * Z, a, b - 1 * Z], fill='#ffb0a0'); return s.out()
+L = {'j_mirror': mirror(), 'j_bed': bed('#c8453a', '#8f2f38', '#ffcf5a'), 'j_bed2': bed('#3f78b8', '#2c5288', '#d8ecff'), 'j_bed3': bed('#4a9a5a', '#2f6b46', '#ffe9b0'), 'j_bar': counter('bar'), 'j_counter': counter('shop')}
+o, pos = P.pack(list(L.values()), 700); o.save(P.OUT + 'props4.webp', quality=92, method=4); A = json.load(open(P.OUT + 'art.json')); A['props'].update({k: [*p, *i.size, 4, 10 if 'bed' in k or 'mir' in k else 38] for (k, i), p in zip(L.items(), pos)}); json.dump(A, open(P.OUT + 'art.json', 'w'), separators=(',', ':'))
 b = Image.new('RGB', o.size, (150, 120, 90)); b.paste(o, (0, 0), o); b.save(PRE); print(o.size, {k: i.size for k, i in L.items()})

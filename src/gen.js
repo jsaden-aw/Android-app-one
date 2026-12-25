@@ -173,7 +173,7 @@ export function mapOf(id) {
   for (const k in m.ex) (m.gate ||= {})[k] = gate[k];
   m.pool = Object.keys(MOB).filter(k => MOB[k].z === z && !MOB[k].boss); return cache[id] = m; }
 // fights stay off the top rows so nobody stands under the turn order
-export const fightCells = m => mainland(new Map([...m.cells].map(([k, v]) => [k, v === 0 && cr(k >> 6, k & 63)[1] < 4 ? 2 : v])));
+export const fightCells = m => { const top = k => cr(k >> 6, k & 63)[1] < 4, c = mainland(new Map([...m.cells].map(([k, v]) => [k, v === 0 && top(k) ? 2 : v]))); c.cut = new Set([...c.keys()].filter(top)); return c; };
 export const side = (x, y) => { const [c, r] = cr(x, y); return c === 0 ? 'w' : c === CW - 1 ? 'e' : r <= 1 ? 'n' : r >= RH - 2 ? 's' : null; };
 export const toward = (a, b) => { const [x, y] = a.split(',').map(Number), [u, v] = b.split(',').map(Number); return u > x ? 'e' : u < x ? 'w' : v > y ? 's' : 'n'; };
 // shortest walk between screens, only through places already visited (the last step may be new)

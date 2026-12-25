@@ -27,6 +27,9 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
 - **Boss dice:** 24 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
+- **On guard:** past level 3, monsters take 40% less from direct hits in round one and 20% less in round two. Traps, barrels, poison and burning ground ignore it.
+- **Red squares:** heavy and ranged monsters mark the ground, and the blow lands at the start of their next turn.
+- **Edges:** from round two, starting a turn on the outermost squares costs health, MP or AP depending on the region. It works on monsters too.
 - **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares.
 - **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
 - **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.

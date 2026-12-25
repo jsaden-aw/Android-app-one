@@ -83,3 +83,8 @@ body.sheet #curtain{opacity:0!important}body.sheet .banner{display:none}
 
 .card{pointer-events:none;max-height:calc(100vh - 8.4rem);overflow:hidden;animation:cardin .16s ease-out}.card.still{animation:none}.card.lft{right:auto;left:max(.6rem,env(safe-area-inset-left));top:4.3rem}@keyframes cardin{from{opacity:0;transform:translateX(12px)}}
 @media(max-height:400px){.card{font-size:.86rem;line-height:1.25;width:15rem;padding:.4rem .7rem}}
+
+/* a ghost sees the world with the colour gone out of it */
+#cv{transition:filter .6s} .ghost #cv{filter:grayscale(.85) brightness(.88) contrast(1.05)}
+.spirit{position:absolute;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:5px 8px 5px 14px;border-radius:14px;background:rgba(20,34,58,.9);border:2px solid #a8d8f4;color:#e6f6ff;pointer-events:auto;z-index:3;white-space:nowrap}
+.spirit p{margin:0;line-height:1.15}.spirit b{font-size:16px;display:block}.spirit span{font-size:13px;opacity:.9}.spirit div{display:flex;gap:6px}.ghost .none{display:none}.ghost #toasts{margin-top:62px}

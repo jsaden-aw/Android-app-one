@@ -2,14 +2,14 @@
 // Team spells also do something useful for a hero who's alone.
 export const TRAIT = {
   viking: { id: 'rage', role: 'Bruiser', n: 'Red Mist', t: 'The lower your health, the harder you hit: up to 40% more.' },
-  nix: { id: 'rig', role: 'Saboteur', n: 'Rigged', t: 'Traps do 50% more damage to a foe who is pushed or pulled into one, whoever did the pushing.' },
-  chief: { id: 'cinder', role: 'Curser', n: 'Cinders', t: 'Each fire hit leaves a cinder, up to 5 on a foe. Every cinder strips 3% resistance, for the whole team.' },
-  gob: { id: 'over', role: 'Healer', n: 'Overflow', t: 'Healing somebody past full health turns the rest into a shield, up to 15% of their health.' },
+  nix: { id: 'rig', role: 'Saboteur', n: 'Rigged', t: 'Traps do 50% more damage to a foe who is pushed or pulled into one. They also grow 20% stronger each turn they wait, up to 60%.' },
+  chief: { id: 'cinder', role: 'Curser', n: 'Cinders', t: 'Each fire hit leaves a cinder, up to 5 on a foe. Every cinder strips 3% resistance, for the whole team. When a foe falls, its cinders jump to others within 2 cells.' },
+  gob: { id: 'over', role: 'Healer', n: 'Overflow', t: 'Healing somebody past full health turns the rest into a shield, up to 15% of their health. Your Boulder throws your own shield at people.' },
   captain: { id: 'kegs', role: 'Bomber', n: 'Powder Trail', t: 'Barrels gain 30% power each turn, and set each other off for 25% more. They never hurt your friends.' },
-  squid: { id: 'crush', role: 'Mover', n: 'Pressure', t: 'Foes you slam into something take double the collision damage.' },
+  squid: { id: 'crush', role: 'Mover', n: 'Pressure', t: 'Foes you slam into something take double the collision damage. Your pulls slam them into you, and being slammed leaves them winded: −1 AP.' },
   zombie: { id: 'soul', role: 'Summoner', n: 'Grave Goods', t: 'Everybody who falls leaves you a soul, up to 5. Each gives you and what you summon 6% more damage.' },
-  mimic: { id: 'edge', role: 'Protector', n: 'House Edge', t: 'Whenever you roll a die, you and your friends gain 5 Power for each pip, for 2 turns.' },
-  assassin: { id: 'flank', role: 'Striker', n: 'Two Against One', t: 'You hit 25% harder when a friend, or your straw double, stands next to the target.' },
+  mimic: { id: 'edge', role: 'Protector', n: 'House Edge', t: 'Whenever you roll a die, you and your friends gain 5 Power for each pip, for 2 turns. A 6 also gives you 2 AP, once a turn, and after a 1 your next roll is a 4 or better.' },
+  assassin: { id: 'flank', role: 'Striker', n: 'Killer’s Rhythm', t: 'You hit 25% harder when a friend, or your straw double, stands next to the target. Your first ambush each turn gives 1 AP. Finishing a foe readies Into Smoke and Shadow Step, and gives 2 MP.' },
   ranger: { id: 'far', role: 'Sharpshooter', n: 'Long Shot', t: '8% more damage for each cell past 3 between you and the target, up to 40%.' } };
 // old spell → the one that took its place. Ranks and bar slots carry over
 export const SWAPPED = { shove: 'warcry', swap: 'setup', shunt: 'kindle', blink: 'sharef', belch: 'bless', grip: 'offer', hop: 'body', marked: 'contract', bramble: 'quiver', tumble: 'fallb', hmark: 'prey' };
@@ -34,10 +34,49 @@ export const TWEAK = {
   spring: { crew: 5, t: 'A big heal for you and every friend within 5 cells.' }, mother: { crew: 4, t: 'A very big heal and a shield worth 20% of their health, for you and every friend within 4 cells.' },
   flood: { wash: [7, 10], t: 'A wave around you. Hurts and pushes foes back, and heals friends it touches.' }, tide: { push: 0, wash: [14, 19], t: 'Everything within 3 cells. Foes are hurt and lose 1 MP, friends are healed.' }, deluge: { wash: [30, 40], t: 'Everything within 3 cells. Foes are hurt and washed 2 cells away, friends are healed. Heals you for a fifth of the damage.' },
   orders: { crew: 5, buff: { pow: 30, mp: 1, ap: 1 }, t: 'You and friends within 5 cells gain 30 Power and 1 MP for 3 turns, and 1 AP on the turns after this one.' },
-  reel: { either: 1, t: 'Drags the target 4 cells towards you. A friend is hauled out unhurt, with a shield worth 12% of their health.' }, tideswap: { either: 1, t: 'Trade places with the target. A friend isn’t hurt, and gets a shield worth 12% of their health.' },
   notdead: { revive: 35, cd: 5, t: 'Stands a fallen friend back up beside you with 35% of their health. If nobody’s down, heals you instead.' },
   lid: { taunt: 4, t: 'A shield worth 16% of your health. Foes within 4 cells go for you on their next turn.' },
-  double: { t: 'A straw copy of you. It’s slow, but foes do hate it, and you hit harder at whatever it stands beside.' } };
-export const UP4 = { warcry: 'pow10|crew2|leech8|cd1', setup: 'd15|venom4|cd1|mpx1', kindle: 'r1|d15|per1|ap1', sharef: 'pow10|bt1|cd1|ap1', bless: 'mend2|ap1|bres6|cd1', offer: 'd15|venom4|cd1|area1', body: 'shield5|r2|cd1|ap1', contract: 'r1|deb10|ap1|cd1', quiver: 'pow10|bt1|ap1|brng1', fallb: 'pow15|cd1|crew1|shield8', prey: 'r1|deb10|bt1|ap1', tide: 'mpx1|steal20|cd1|area1' };
+  double: { t: 'A straw copy of you. It’s slow, but it holds on to foes, and you hit harder at whatever it stands beside.' },
+  // Trickster: lay it, shove them in, or set the whole lot off
+  venom: { n: 'Trigger', el: 'w', ap: 2, r: [0, 0], self: 1, los: 0, d: 0, poison: 0, snap: 1, cd: 2, t: 'Sets off every trap you’ve laid, wherever they are. Each trap after the first makes all of them 25% stronger.' },
+  smoke: { apx: 0, blast: 2, t: 'Blows everyone 2 cells outwards from the middle and removes 1 MP. Lay a few traps around it first.' },
+  cloud: { n: 'Pit of Teeth', any: 0, free: 1, glyph: 0, trap: 1, d: [24, 31], poison: [6, 2], cd: 3, adj: 0, t: 'One enormous hidden trap. Hurts and poisons everyone within 2 cells of it.' },
+  fount: { n: 'Down the Drain', suck: 2, poison: [12, 3], t: 'Drags everyone 2 cells towards the middle, over whatever you’ve hidden there, and poisons them for 3 turns.' },
+  finale: { snap: 1, mpx: 0, t: 'Hurts everyone within 2 cells, then sets off every trap you’ve laid. Half again as hard from invisibility.' },
+  // Hexer: build cinders, pass them round, burst them
+  gust: { n: 'Fan the Flames', push: 3, fan: 1, t: 'Pushes everyone near you back 3 cells, and spreads their cinders to anyone within 2 cells of them.' },
+  starfall: { burst: .15, t: 'Lightning on everything within 2 cells. Sets off their cinders: 15% more damage for each.' },
+  totem: { t: 'A tower that shoots the nearest foe for 4 turns, and leaves cinders.' },
+  // Mud Priest: too much healing becomes a shield, and a shield becomes a boulder
+  mire: { tend: 6, t: 'Sucking mud for 3 turns. Foes take damage and lose 1 MP. Friends who start a turn in it heal 6% of their health.' },
+  boulder: { shd: 1.5, t: 'Packs your shield into the rock and throws the lot. Adds one and a half times your shield to the damage and uses it up. Pushes 1 cell.' },
+  // Deepcaller: everything moves somebody
+  lash: { push: 1, t: 'Reaches two cells and pushes 1 cell. Into something, preferably.' },
+  reel: { either: 1, t: 'Drags the target 4 cells towards you and slams it into you, or whatever’s in the way. A friend is hauled out unhurt, with a shield worth 12% of their health.' },
+  tideswap: { either: 1, splash: 2, t: 'Trade places with the target, and knock back every foe next to where you land by 2 cells. A friend isn’t hurt, and gets a shield worth 12% of their health.' },
+  vent: { drag: -2, t: 'Boiling water for 3 turns. Whoever starts a turn in it is hurt and blown 2 cells outwards.' },
+  black: { drag: 2, t: 'A whirling pool for 3 turns. Damage, −1 MP, and it drags whoever starts a turn in it 2 cells towards the middle.' },
+  // Gravewalker: the dead do the work
+  gas: { echo: 1, t: 'Everyone next to you loses 1 AP and their appetite. It comes off everyone you’ve raised, too.' },
+  numb: { brood: 1, buff: { res: 25, pow: 15 }, t: '25% resistance and 15 Power for 3 turns, for you and everyone you’ve raised.' },
+  hole: { bury: 1, t: 'Hands come up for 3 turns. Damage and −1 MP. A foe who dies in it gets up again as your Shambler.' },
+  rest: { n: 'Everybody Up', steal: .1, risen: 3, cd: 5, t: 'The ground opens within 3 cells. Then spends up to 3 of your souls, and a Shambler climbs out for each one.' },
+  wakeall: { echo: 1, t: 'Hands, from everywhere, within 3 cells of you and of everyone you’ve raised. −1 MP, and it feeds you.' },
+  // Mimic: more dice
+  hotc: { roll: 1, d: [8, 11], t: 'Rolls a die, in a small splash. A 1 does half damage, a 6 nearly double.' },
+  glitter: { roll: 1, d: [9, 12], t: 'Rolls a die. Everyone scrabbles for it: they lose 1 AP and 1 MP.' },
+  slam: { roll: 1, rp: 1, t: 'Rolls a die. Hurts everyone within 2 cells and pushes them as many cells as you rolled, and 2 at the least.' },
+  // Assassin: in, out, and gone
+  cross: { n: 'Cut and Run', ap: 3, cd: 3, hide: 1, t: 'Two cuts. If it’s an ambush it hits 40% harder, and you <b>vanish again</b>.' },
+  bolas: { n: 'Quick Feet', el: 'a', ap: 1, r: [0, 0], self: 1, line: 0, los: 0, d: 0, mpx: 0, buff: { mp: 2, dodge: 6 }, bt: 2, cd: 3, t: '+2 MP and +6 Dodge, now and next turn.' },
+  veil: { buff: { inv: 1, mp: 2 }, t: 'Invisible with +2 MP for 2 turns, or until you attack. Finishing a foe makes it ready again.' },
+  step2: { t: 'Be in a different shadow. Sets up an <b>ambush</b> this turn, and nobody can hold you back.' },
+  moonless: { ready: ['veil', 'step2', 'pounce', 'cross', 'bolas'], t: 'Invisible, with 40 Power, for 2 turns or until you attack. Makes Into Smoke, Shadow Step, Pounce, Cut and Run and Quick Feet ready again.' },
+  // holding on, and getting away
+  skull: { buff: { shield: 22, lock: 6 }, t: 'A shield worth 22% of your health, and +6 Lock.' },
+  fallb: { buff: { mp: 2, dodge: 6 }, t: 'You and friends within 2 cells gain 2 MP and 6 Dodge, now and next turn.' } };
+// how hard each class is to hold, and how hard it holds: [Dodge, Lock]
+export const GRIP = { viking: [2, 4], nix: [6, 1], chief: [1, 0], gob: [1, 4], captain: [3, 2], squid: [2, 3], zombie: [0, 5], mimic: [0, 6], assassin: [7, 1], ranger: [2, 0] };
+export const UP4 = { warcry: 'pow10|crew2|leech8|cd1', setup: 'd15|venom4|cd1|mpx1', kindle: 'r1|d15|per1|ap1', sharef: 'pow10|bt1|cd1|ap1', bless: 'mend2|ap1|bres6|cd1', offer: 'd15|venom4|cd1|area1', body: 'shield5|r2|cd1|ap1', contract: 'r1|deb10|ap1|cd1', quiver: 'pow10|bt1|ap1|brng1', fallb: 'pow15|cd1|crew1|shield8', prey: 'r1|deb10|bt1|ap1', tide: 'mpx1|steal20|cd1|area1', venom: 'ap1|spow20|cd1|guard10', smoke: 'r1|deb15|cd1|area1', cloud: 'r1|poi40|cd1|mpx2', fount: 'suck1|poi25|cd1|poit1', finale: 'd15|r1|cd1|area1', gust: 'push1|guard10|cd1|area1', cross: 'crit15|steal20|cd1|ap1', bolas: 'bmp1|guard8|cd1|spow20', glitter: 'r1|low|cd1|area1', hotc: 'r1|low|per1|area1', slam: 'push1|low|cd1|area1', lash: 'r1|push1|d15|per1', boulder: 'push1|r1|per1|d15', rest: 'd10|steal15|cd1|mpx2' };
 // how a status reads on a fighter's card
-export const STATUS = s => s.k === 'cinder' ? `${s.n} cinder${s.n > 1 ? 's' : ''}` : s.k === 'taunt' ? 'Provoked' : s.k === 'soul' ? `${s.n} soul${s.n > 1 ? 's' : ''}` : s.b?.prey ? `Fair game: +${s.b.prey}% critical against it` : s.pay ? 'Price on its head' : s.by && s.k === 'body' ? `Protected by ${s.by.n}` : s.b?.mend ? `Healing ${s.b.mend}% a turn` : s.b?.ignite ? 'Hits set fire' : s.b?.rng ? `+${s.b.rng} range` : '';
+export const STATUS = s => s.k === 'cinder' ? `${s.n} cinder${s.n > 1 ? 's' : ''}` : s.k === 'taunt' ? 'Provoked' : s.k === 'soul' ? `${s.n} soul${s.n > 1 ? 's' : ''}` : s.b?.prey ? `Fair game: +${s.b.prey}% critical against it` : s.pay ? 'Price on its head' : s.by && s.k === 'body' ? `Protected by ${s.by.n}` : s.b?.mend ? `Healing ${s.b.mend}% a turn` : s.b?.ignite ? 'Hits set fire' : s.b?.rng ? `+${s.b.rng} range` : s.b?.inv ? 'Invisible' : s.b?.dodge ? `+${s.b.dodge} Dodge` : s.b?.lock ? `+${s.b.lock} Lock${s.sh ? `, shield ${s.sh}` : ''}` : '';

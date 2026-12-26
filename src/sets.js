@@ -29,7 +29,7 @@ export const PIECE = {
 // how many of each part one piece takes, by set. A region's whole set is a long evening, not an afternoon
 export const NEED = s => s < 1 ? 2 : s < 3 ? 3 : s < 5 ? 5 : s < 9 ? 6 : s < 16 ? 7 : 8;
 // chance for each monster to drop its part. Starred monsters always do, and bosses always leave theirs
-export const PARTPCT = 40, STARPARTS = 3, BOSSPART = { hat: 1, cloak: 1, weapon: 2 };
+export const PARTPCT = 10, STARPARTS = 3, BOSSPART = { hat: 1, cloak: 1, weapon: 2 };
 // ---- the power of a full set, all seven pieces made by hand
 export const POWER = {
   B: ['Hull of the Wreck', { ward: 20 }], M: ['Thick as a Hedge', { spike: 20 }], W: ['Ember Rush', { chase: 2 }], A: ['Bottomless Barrel', { mend: 4 }], S: ['Drink Deep', { leech: 10 }], T: ['First Light', { fresh: 25 }],

@@ -35,6 +35,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Traps, barrels, poison and burning ground ignore it.
 - **Red squares:** heavy and ranged monsters mark the ground, and the blow lands at the start of their next turn.
+- **Stats are bought:** a level gives 5 stat points and 1 spell point, and nothing else. Health, damage, AP and MP all come from points and gear.
 - **Edges:** stepping or being pushed onto the outermost squares costs health, MP or AP depending on the region. So does starting a turn there from round two. It works on monsters too.
 - **Dodge and Lock:** walking away from somebody next to you is a d20 roll of your Dodge against their Lock. Fail and you lose half your MP and 1 AP. Jumps, dashes and invisibility always get away.
 - **One difficulty:** every level between two fighters is worth 5% damage each way, and bosses are walls: gear up, or outplay them.
@@ -42,12 +43,14 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Challenges:** most fights come with one or two dares, such as winning without touching the edge. Each one met pays extra XP, coins and drops.
 - **Achievements:** 67 goals that pay coins and renown. Every 100 renown is 1% more XP and coins for every hero, and some give a title.
 - **Hunting:** hares, grouse, foxes, deer and boars roam the wild. Shoot when the closing ring meets the gold one.
+- **Lockpicking:** treasure chests are locked. Stop the light in the gold for each pin: three slips jam it until tomorrow. Chests lock again every day.
+- **Danger:** Easy, Fair, Hard, Deadly or Hopeless is worked out from your gear, health, spells and followers against the foes’. It’s roughly your chance of winning on Auto: over 90%, 65%, 35%, 10%, or less.
 - **Line of sight:** spells and charges stop at walls unless the spell says it goes over obstacles.
-- **Dying:** your ghost wakes at the nearest waystone you’ve lit and walks back to your body.
+- **Dying:** your ghost wakes at the nearest waystone you’ve lit and walks back to your body, at half your usual speed.
 - **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares. Anything eight or more levels below you leaves you alone.
 - **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
 - **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.
-- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: in the two elements you pick, with a finish you choose and runes up to +8. Meals and elixirs go in the bag, and each lasts one fight. Settings can use them for you before every fight.
+- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Hunter, Lockpicker, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: in the two elements you pick, with a finish you choose and runes up to +8. Meals and elixirs go in the bag, and each lasts one fight. Settings can use them for you before every fight.
 - **Auto-fight:** Aggressive, Balanced or Defensive, remembered for each hero.
 - **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-gather for mastered jobs, wear best.
 
@@ -77,6 +80,10 @@ node tools/play.mjs open viking squid       # plays the opening with real taps (
 node tools/play.mjs tale main               # plays the main story, or side stories by name
 node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
+node tools/buy.mjs [folder]                  # levels give points only; the dungeon box
+node tools/crowd.mjs [folder]                # what stands on the map is what you fight
+node tools/lock.mjs [folder]                 # lockpicking, and the ghost's pace
+node tools/risk.mjs field|boss [seconds]     # does the danger rating match played-out fights?
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps
 node tools/duo.mjs quest|ambush|old            # the level 25 quest, ambushes, older saves
 node tools/calm.mjs                           # when fierce monsters attack, and waystone areas without any

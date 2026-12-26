@@ -2,6 +2,8 @@
 import * as R from './art.js'; import { mapOf, side, cr, CW, inside } from './gen.js'; import { K } from './fight.js'; import { MOB, RES, ZONE, MAXLV } from './data.js'; import { S, speed, party } from './state.js'; import { SPK } from './ui.js'; import { fx } from './audio.js'; import { canTake, jobPic, GAME } from './jobs.js'; import { dress as build } from './farm.js';
 const D8 = [[1, 0, 1], [0, 1, 1], [-1, 0, 1], [0, -1, 1], [1, 1, 1.42], [-1, -1, 1.42], [1, -1, 1.42], [-1, 1, 1.42]], groups = {}, picked = {}; const rnd = n => Math.random() * n | 0;
 export async function dress(u, v) { const m = MOB[u.k]; u.sc = (m.sc || 1) * (u.champ ? 1.15 : 1); u.aura = u.champ; if (m.prop) { u.prop = m.prop; u.boss = m.boss; u.v = ZONE[m.z]?.v || v; } else u.s = await R.sheet(m.ch, m.tint || ''); return u; }
+// a starred monster this many levels below the hero knows better than to start anything
+export const MEEK = 8;
 export class World {
   // things left to pick up here, nearest first
   // the place a story points at: open ground, away from the edges
@@ -32,7 +34,7 @@ export class World {
   under(x, y) { const [c, r] = cr(x, y); return c < 6 && r < 10 || c > 8 && r < 7; }
   roll() { const m = this.m, r = Math.random(), n = m.lv < 2 ? 1 + (r < .3) : m.lv < 4 ? (r < .4 ? 1 : r < .85 ? 2 : 3) : r < .25 ? 1 : r < .62 ? 2 : r < .9 ? 3 : 4; const L = Array.from({ length: n }, () => ({ k: m.pool[rnd(m.pool.length)], lv: Math.max(1, m.lv + rnd(3) - 1) })); if (m.lv > 2 && Math.random() < .08) { L[0].champ = 1; L[0].lv = Math.min(MAXLV, L[0].lv + 1); if (L.length > 3) L.pop(); } return { L }; }
   // champions, and groups well above your level, go for you when you come within five squares. The first moment on a screen is safe
-  sight = 5; fierce(q) { return !this.m.dun && S.g?.tut && (q.L[0].champ || Math.max(...q.L.map(u => u.lv)) >= S.g.h.lv + 5); }
+  sight = 5; fierce(q) { const top = Math.max(...q.L.map(u => u.lv)) - S.g?.h?.lv; return !this.m.dun && S.g?.tut && top > -MEEK && (q.L[0].champ || top >= 5); }
   // they only attack somebody who walks up to them. Whoever is close while the hero stands still (after a fight, a revival, a new area) lets them be until they've walked clear
   prowl(dt) { if (S.g?.ghost) { const b = this.body; if (b && !this.busy && Math.hypot(b.x - this.me.x, b.y - this.me.y) < 1.3) this.onBody?.(); return; } if (this.busy || globalThis.__calm || this.hold && !this.trip || !this.onAmbush) { this.last = null; return; } const { x, y } = this.me, step = this.last && Math.hypot(x - this.last[0], y - this.last[1]) > .001; this.still = step ? 0 : this.last ? this.still + dt : 1; this.last = [x, y]; const moving = this.still < .15; if (moving) this.safe = Math.max(0, (this.safe || 0) - dt); for (const q of this.mobs) if (this.fierce(q)) { const near = q.L.some(u => Math.abs(u.x - x) + Math.abs(u.y - y) <= this.sight); if (!near) q.calm = 0; else if (!moving) q.calm = 1; else if (!q.calm && !this.safe) return this.onAmbush(q); } }
   kill(g) { const q = groups[this.id]; if (q) { q.L = q.L.filter(x => x !== g); if (q.L.length < 2) q.t = Date.now(); } this.mobs = this.mobs.filter(x => x !== g); }

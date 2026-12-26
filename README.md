@@ -27,7 +27,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
 - **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, 5% on Brutal, no pity. A hero can carry three. All eight wake the last giant. Every lair has its own story. The Smallest Bone, ten parts from level 15, opens the first; the other seven giants call from level 58 on, and each makes you fight the way its bone does (`src/attune.js`).
-- **Boss dice:** 24 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 9 slots.
+- **Boss dice:** 24 dungeons, each with a boss that can drop its own die. When one drops, everybody who's out gets it, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Traps, barrels, poison and burning ground ignore it.
 - **Red squares:** heavy and ranged monsters mark the ground, and the blow lands at the start of their next turn.
@@ -40,7 +40,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Hunting:** hares, grouse, foxes, deer and boars roam the wild. Shoot when the closing ring meets the gold one.
 - **Line of sight:** spells and charges stop at walls unless the spell says it goes over obstacles.
 - **Dying:** your ghost wakes at the nearest shrine or waystone and walks back to your body.
-- **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares.
+- **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares. Anything eight or more levels below you leaves you alone.
 - **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
 - **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.
 - **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8. Meals and elixirs go in the bag, and each lasts one fight. Settings can use them for you before every fight.
@@ -79,6 +79,7 @@ node tools/calm.mjs                           # when fierce monsters attack, and
 node tools/craft.mjs                          # gear in any two elements
 node tools/score.mjs sums|page                # the numbers on the victory screen
 node tools/attune.mjs rules|play N|door|saves  # the giants' own stories
+node tools/share.mjs [folder] [small]           # a die drops for everybody who's out; weak monsters leave you alone
 node tools/drops.mjs odds|book               # how rare gear is, and the Bestiary
 node tools/edge.mjs                           # nobody starts on the edge, Auto keeps off it
 node tools/bare.mjs                           # the eye button that hides the buttons

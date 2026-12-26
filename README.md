@@ -25,7 +25,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
-- **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, 5% on Brutal, no pity. A hero can carry three. All eight wake the last giant.
+- **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, 5% on Brutal, no pity. A hero can carry three. All eight wake the last giant. The lairs open once you finish The Smallest Bone, a ten-part story that starts by itself at level 15.
 - **Boss dice:** 24 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Traps, barrels, poison and burning ground ignore it.
@@ -74,6 +74,11 @@ node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps
 node tools/duo.mjs quest|ambush|old            # the level 25 quest, ambushes, older saves
+node tools/calm.mjs                           # when fierce monsters attack, and shrines without any
+node tools/craft.mjs                          # gear in any two elements
+node tools/faces.mjs                          # every hero on one Hero screen
+node tools/place.mjs                          # placing followers before a fight
+node tools/ear.mjs start|story|saves          # the story that opens the lairs
 node tools/bones.mjs lair|shrine|lose        # giants' lairs, carrying bones, the last table
 node tools/late.mjs crew|sea|high           # followers, the third land, the High Tables
 node tools/auto.mjs 10 all bold,even,safe   # how each class fights on Auto

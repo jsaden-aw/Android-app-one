@@ -32,7 +32,7 @@ export const LAIR = [
   ['40,6', 'b', 'The Held Breath', 100, 'g_rib', 'a', 'w', 'Shh.'],
   ['39,0', 'c', 'The Stopped Clock', 100, 'g_hand', 'w', 'f', 'You’ve been here before. You’ve been here before.'],
   ['40,1', 'c', 'The Last Seat', 100, 'g_crown', 'f', 'e', 'Kneel, or don’t. I have two more moves than you either way.'],
-  [null, 'c', 'The First Table', 100, 'g_last', 'w', 'f', 'So that’s where they all went. Eight of my friends, in your pockets. I won, you know. I won all of it. And then there was nobody left to play with.']].map(([at, z, n, lv, boss, weak, tough, say], i) => ({ id: 40 + i, at, z, n, lv, boss, weak, tough, say, bone: i, lair: 1 }));
+  [null, 'c', 'The Empty Table', 100, 'g_last', 'w', 'f', 'So that’s where they all went. Eight of my friends, in your pockets. I won, you know. I won all of it. And then there was nobody left to play with.']].map(([at, z, n, lv, boss, weak, tough, say], i) => ({ id: 40 + i, at, z, n, lv, boss, weak, tough, say, bone: i, lair: 1 }));
 for (const d of LAIR) { const r = MOB[d.boss].res; for (const e in r) r[e] = e === d.weak ? -35 : e === d.tough ? 45 : 8 + d.bone * 2; }
 export const LASTLAIR = 48, lairAt = id => id && LAIR.find(d => d.at === id);
 // eight shapes, one for each: heart, jaw, eye, tooth, knuckle, rib, hand of a clock, crown. B is bone, C its colour, K the outline

@@ -26,7 +26,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
-- **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, 5% on Brutal, no pity. A hero can carry three. All eight wake the last giant. The lairs open once you finish The Smallest Bone, a ten-part story that starts by itself at level 15.
+- **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, 5% on Brutal, no pity. A hero can carry three. All eight wake the last giant. Every lair has its own story. The Smallest Bone, ten parts from level 15, opens the first; the other seven giants call from level 58 on, and each makes you fight the way its bone does (`src/attune.js`).
 - **Boss dice:** 24 dungeons, each with a boss that can drop its own die. Every hero wins their own, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Traps, barrels, poison and burning ground ignore it.
@@ -78,6 +78,7 @@ node tools/duo.mjs quest|ambush|old            # the level 25 quest, ambushes, o
 node tools/calm.mjs                           # when fierce monsters attack, and shrines without any
 node tools/craft.mjs                          # gear in any two elements
 node tools/score.mjs sums|page                # the numbers on the victory screen
+node tools/attune.mjs rules|play N|door|saves  # the giants' own stories
 node tools/drops.mjs odds|book               # how rare gear is, and the Bestiary
 node tools/edge.mjs                           # nobody starts on the edge, Auto keeps off it
 node tools/bare.mjs                           # the eye button that hides the buttons

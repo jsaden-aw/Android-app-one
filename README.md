@@ -76,6 +76,8 @@ node tools/team.mjs                         # swapping heroes, dungeon keys, sof
 node tools/duo.mjs quest|ambush|old            # the level 25 quest, ambushes, older saves
 node tools/calm.mjs                           # when fierce monsters attack, and shrines without any
 node tools/craft.mjs                          # gear in any two elements
+node tools/score.mjs sums|page                # the numbers on the victory screen
+node tools/bare.mjs                           # the eye button that hides the buttons
 node tools/faces.mjs                          # every hero on one Hero screen
 node tools/place.mjs                          # placing followers before a fight
 node tools/ear.mjs start|story|saves          # the story that opens the lairs

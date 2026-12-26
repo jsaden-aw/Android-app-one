@@ -41,7 +41,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares.
 - **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
 - **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.
-- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8. Meals and elixirs go in the bag, and each lasts one fight.
+- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8. Meals and elixirs go in the bag, and each lasts one fight. Settings can use them for you before every fight.
 - **Auto-fight:** Aggressive, Balanced or Defensive, remembered for each hero.
 - **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-gather for mastered jobs, wear best, three difficulties.
 

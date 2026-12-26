@@ -101,6 +101,6 @@ node tools/extra.mjs errands|lose|save|sizes|half|far|dice
 
 Characters, tiles and effects are from CraftPix packs. Fonts: Pirata One and Alegreya Sans (OFL).
 
-Growth: 5 stat points and 1 spell point a level, ten spell points to take a spell to rank 5, and gear whose best stat stays within `topStat` in `src/data.js` (10 up to level 20, under 30 until level 60). `SPELLAT` says when spells arrive, and `LEAN` in `src/fight.js` keeps monsters in step. `tools/lean.mjs` checks all of it and that older saves convert.
+Growth: 5 stat points and 1 spell point a level, ten spell points to take a spell to rank 5, and gear whose best stat stays within `topStat` in `src/data.js` (10 up to level 20, under 30 until level 60). `SPELLAT` says when spells arrive, while monsters keep their full strength: groups at a hero's own level are meant to need good gear and careful play. `tools/lean.mjs` checks all of it and that older saves convert.
 
 My rules: players can write their own orders for Auto, as in "A friend is under 50% → Mud Balm". `src/gambit.js` holds the tests a rule can make, `src/rules.js` is the editor, and `plan()` in `src/brain.js` tries the rules from the top before falling back on a style. `tools/rules.mjs` checks them.

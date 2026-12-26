@@ -14,8 +14,8 @@ export const LINES = {
   smith: ['Mind the sparks. And the hammer. Mostly the hammer.', 'I make weapons, rings and amulets. Bring me timber or ore and something nasty off a monster, and I’ll do the hitting.'],
   tailor: ['Arms up. No, higher. You’ve lost weight, or you’ve lost a hat.', 'Hats and cloaks. Herbs for the dye, monster bits for the trimming, and it’ll fit nobody but you.'],
   cobbler: ['You walked here in THOSE?', 'Belts and boots. A dropped boot has had somebody else’s foot in it. Mine haven’t.'],
-  alch: ['Don’t touch the green one. Or the other green one.', 'Potions to carry, and elixirs, ten to a batch, one for each fight. You can brew on the road too, but you’ll learn faster at my bench.'],
-  cook: ['Sit! Eat! You look like a stick somebody dressed.', 'I cook in tens. One meal, one fight, and it all goes in your bag. You can cook over any old fire, but you’ll learn faster in here.'],
+  alch: ['Don’t touch the green one. Or the other green one.', 'Potions to carry, and elixirs, one for each fight. You can brew on the road too, but you’ll learn faster at my bench.'],
+  cook: ['Sit! Eat! You look like a stick somebody dressed.', 'One meal, one fight. Pack a few before you go. You can cook over any old fire, but you’ll learn faster in here.'],
   rune: ['Shh. The stones are listening.', 'I break old gear into dust, and put the dust back into new gear. Things made by hand take it best: up to plus eight.'] };
 // the insides. Each room is 8 squares along the right wall (u) and 7 along the left (v), from the far corner.
 // things: [furniture, u, v, size, squares it covers besides its own]. walls: [side, piece, squares from the corner, size, height off the floor, depth]

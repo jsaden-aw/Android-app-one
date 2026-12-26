@@ -22,6 +22,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Heroes:** one save holds all ten classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
 - **Roles:** every class has its own job, a passive nobody else has, and team spells: a Bruiser, a Saboteur, a Curser, a Healer, a Bomber, a Mover, a Summoner, a Protector, a Striker and a Sharpshooter.
 - **Followers:** a quest at level 25 lets another of your heroes fight beside you, and a second joins at 75. You play their turns or put them on Auto.
+- **Rare gear:** each monster carries two kinds of its region's set, about 4% between them, and only 1 drop in 20 is rare or better. The Bestiary in the Journal lists who drops what, with the real odds (`src/drops.js` holds both).
 - **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
@@ -77,6 +78,8 @@ node tools/duo.mjs quest|ambush|old            # the level 25 quest, ambushes, o
 node tools/calm.mjs                           # when fierce monsters attack, and shrines without any
 node tools/craft.mjs                          # gear in any two elements
 node tools/score.mjs sums|page                # the numbers on the victory screen
+node tools/drops.mjs odds|book               # how rare gear is, and the Bestiary
+node tools/edge.mjs                           # nobody starts on the edge, Auto keeps off it
 node tools/bare.mjs                           # the eye button that hides the buttons
 node tools/faces.mjs                          # every hero on one Hero screen
 node tools/place.mjs                          # placing followers before a fight

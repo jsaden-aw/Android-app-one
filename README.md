@@ -16,7 +16,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 
 ## What's in it
 
-- **World:** three lands of open country, 272 areas in all, plus the rooms of 24 dungeons. The Isle of Owing is for levels 1 to 50, the Far Shore for 50 to 75, and the Long Odds for 75 to 100. Waystones, a world map and automatic walking.
+- **World:** three lands of open country, 272 areas in all, plus the rooms of 24 dungeons. The Isle of Owing is for levels 1 to 50, the Far Shore for 50 to 75, and the Long Odds for 75 to 100. Ten waystones to travel between (four on the first island), shrines to rest at, a world map and automatic walking.
 - **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker, Mimic, Assassin and Ranger, 16 spells each. Every spell has five ranks, and every rank changes what it does: further pushes, longer jumps, more range, lower costs, stronger curses. Levels 1 to 100.
 - **Story:** a 104-part main quest in 24 chapters, 15 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
 - **Heroes:** one save holds all ten classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
@@ -37,7 +37,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Achievements:** 67 goals that pay coins and renown. Every 100 renown is 1% more XP and coins for every hero, and some give a title.
 - **Hunting:** hares, grouse, foxes, deer and boars roam the wild. Shoot when the closing ring meets the gold one.
 - **Line of sight:** spells and charges stop at walls unless the spell says it goes over obstacles.
-- **Dying:** your ghost wakes at the nearest waystone and walks back to your body.
+- **Dying:** your ghost wakes at the nearest shrine or waystone and walks back to your body.
 - **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares.
 - **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
 - **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.
@@ -53,7 +53,7 @@ node tools/build.mjs                        # bundles src/ into www/
 KS=your.keystore KSPASS=... tools/apk.sh    # builds and signs dist/RollingBones.apk (needs the Android SDK tools)
 ```
 
-Every creature has a resistance or a weakness for each element (`src/data.js`): ordinary ones within 50%, champions up to 75%, and bosses more the deeper you go. The Corsair's powder kegs are set down, grow each turn, can be shoved about, and are blown up with Light the Fuse or a gun (`kegs`, `chain` and `explode` in `src/fight.js`).
+Every creature has a resistance or a weakness for each element (`src/data.js`): ordinary ones within 50%, champions up to 75%, and bosses more the deeper you go. The Corsair's powder kegs are set down, climb through six tiers (up to tier three alone, further with priming spells), set off any other keg within two squares, can be shoved about, and are blown up with Light the Fuse or a gun (`kegs`, `chain` and `explode` in `src/fight.js`).
 
 Towns also have a shop and an inn to walk into, and the homestead's house has an inside that grows with it (`src/rooms.js`, `src/inns.js`). `tools/furniture.py` draws the beds and counters, and `tools/house.mjs` uses every room with real taps.
 

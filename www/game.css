@@ -112,3 +112,8 @@ body.sheet #curtain{opacity:0!important}body.sheet .banner{display:none}
 .stuff{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.35rem}.stuff span{display:flex;align-items:center;gap:.45rem;background:rgba(0,0,0,.25);border-radius:.45rem;padding:.25rem .5rem}.stuff small{line-height:1.1;flex:1}.stuff b{min-width:1.6rem;color:var(--gold)}.pg h3{margin:.6rem 0 .3rem}
 
 .duop{display:flex;justify-content:center;gap:.5rem;margin-bottom:.6rem}.duop img{width:3.2rem;height:3.2rem;object-fit:cover;border-radius:.6rem;border:2px solid #fff6dc;background:#2a2f6a}
+
+.bn{display:flex;gap:.8rem;align-items:center;text-align:left;background:#0003;border-radius:.6rem;padding:.5rem .7rem;margin:0 0 .5rem}.bn svg{width:3.4rem;flex:none}
+.dice button>svg{flex:none}.bones button>svg{width:2.6rem;height:2.6rem}
+.bonedrop{position:relative;text-align:center;overflow:hidden;padding-top:.4rem}.bonedrop h2{color:var(--c);margin:.2rem 0}.bonedrop .bb{position:relative;width:7rem;margin:0 auto;animation:bup 1.4s cubic-bezier(.2,1.4,.4,1) both}.bonedrop .beam{position:absolute;left:50%;top:-4rem;width:9rem;height:18rem;margin-left:-4.5rem;background:linear-gradient(#fff0,#ffe08acc 45%,#fff0);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);animation:bbm 2.2s ease-in-out infinite alternate}
+@keyframes bup{0%{transform:translateY(7rem) scale(.2) rotate(-200deg);opacity:0}100%{transform:none;opacity:1}}@keyframes bbm{0%{opacity:.35}100%{opacity:.85}}

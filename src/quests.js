@@ -51,7 +51,7 @@ const moveOn = id => { const q = step(id), a = at(id), c0 = q.c; if (q.g[0] === 
 // the end of a class story: something that class knows for good
 const learn = id => { const c = SAGAS[id].cls, M = MASTER[c], h = S.g.h; h.master = 1; h.hp = stats(h).hp; fx('great'); toast(`<b>${M[0]}</b> learned for good. ${M[2]}.`, 'good'); };
 // class stories start by themselves, and their steps finish wherever the hero happens to be
-export async function calling(G) { const g = S.g; if (g.done.elder && G.mode === 'world') { if (g.h.lv >= 5) await tell(G, 'c_' + g.h.cls); if (topLv() >= DUOLV && !g.duo) { await tell(G, 'duo'); await G.duoTip(); } if (g.news5 && G.mode === 'world') { delete g.news5; save(); await G.pairUp(); } } }
+export async function calling(G) { const g = S.g; if (g.done.elder && G.mode === 'world') { if (g.h.lv >= 5) await tell(G, 'c_' + g.h.cls); if (topLv() >= DUOLV && !g.duo) { await tell(G, 'duo'); await G.duoTip(); } await G.giantTip(); if (g.news5 && G.mode === 'world') { delete g.news5; save(); await G.pairUp(); } } }
 async function tell(G, id) { const g = S.g, s = SAGAS[id]; g.sg ||= {}; if (!g.sg[id]) { for (const t of s.ask) await say(s.who, t); endTalk(); g.sg[id] = { s: 0, n: 0 }; fx('pick'); toast(`${s.cls ? 'Class story' : 'New story'}: <b>${s.n}</b>`, 'good'); } for (let q = step(id); q && !q.to && q.g[0] !== 'find' && taleReady(id); q = step(id)) { await speak(q); endTalk(); moveOn(id); } G.hud(); }
 export const mentor = () => SAGAS['c_' + S.g.h.cls];
 const speak = async q => { for (const [w, t] of q.t) await say(w, t.replace(/<b>(.*?)<\/b>/g, '<b>$1</b>')); };

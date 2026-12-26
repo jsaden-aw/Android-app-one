@@ -8,7 +8,7 @@ export class Battle {
   // hands the controls to another hero
   turnTo(u) { if (this.u === u) return; this.u = u; this.hv0 = this.V.get(u); this.back0 = null; this.bar(); }
   sp(id) { return this.F.sp(this.u, id); }
-  async view(u) { const v = { u, x: u.x, y: u.y, v: u.z ? ZONE[u.z]?.v : null, prop: u.prop, boss: u.boss, aura: u.champ, s: u.pal || u.prop ? null : await R.sheet(u.ch, u.tint), pal: u.pal ? PAL[u.pal][1] : null, sc: u.sc, sh: u.hp, anim: 'idle', t0: Math.random() * 3, t: Math.random() * 3, face: u.team ? -1 : 1, alpha: 1, flash: 0, dir: 1 }; this.V.set(u, v); return v; }
+  async view(u) { const v = { u, x: u.x, y: u.y, v: u.z ? ZONE[u.z]?.v : null, prop: u.prop, boss: u.boss, aura: u.champ, bone: u.hero && u.bn ? 1 : 0, s: u.pal || u.prop ? null : await R.sheet(u.ch, u.tint), pal: u.pal ? PAL[u.pal][1] : null, sc: u.sc, sh: u.hp, anim: 'idle', t0: Math.random() * 3, t: Math.random() * 3, face: u.team ? -1 : 1, alpha: 1, flash: 0, dir: 1 }; this.V.set(u, v); return v; }
   async load() { for (const u of this.F.u) await this.view(u); this.hv0 = this.V.get(this.u); this.faceAll(); this.ic = {}; for (const h of this.H) for (const k of h.sp) this.ic[k] = await spellIcon(k); this.pt = {}; for (const u of this.F.u) if (!u.pal) this.pt[pk(u)] = await R.face(u, ZONE[u.z]?.v); }
   faceAll() { for (const [u, v] of this.V) { const t = this.F.u.filter(o => o.team !== u.team && o.hp > 0).sort((a, b) => dist(a, u) - dist(b, u))[0]; if (t) this.look(v, t.x - u.x, t.y - u.y); } }
   look(v, dx, dy) { R.aim(v, dx, dy); }

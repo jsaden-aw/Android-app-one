@@ -10,7 +10,7 @@ export const BONES = [
   ['The Quiet Rib', 'rib', '#c08aff', 'You start every fight unseen, and nothing can hurt you in round one'],
   ['The Second Hand', 'hand', '#8a9aff', 'Your first attack or heal each turn is cast twice'],
   ['The Crown Bone', 'crown', '#fff0b0', '+2 AP']].map(([n, bn, col, t], i) => ({ i, n, bn, col, t }));
-export const HAS = i => BONES[i].bn, CARRY = 3, boneChance = diff => diff === 2 ? 5 : 3;
+export const HAS = i => BONES[i].bn, CARRY = 3, boneChance = () => 3;
 const G = (n, ch, tint, z, hp, dm, mp, sp, bn, o) => ({ n, ch, tint, z, hp, dm, mp, sp: sp.split(' '), res: { e: 0, f: 0, w: 0, a: 0 }, boss: 1, giant: 1, bn: Object.fromEntries(bn.split(' ').map(k => [k, 1])), ...o });
 Object.assign(MOB, {
   g_heart: G('Old Marrow', 'golem2', '', 'D', 8.7, 3.8, 3, 'stonef slamg rockf', 'heart', { sc: 1.75, ap: 8, tip: 'Kill him once and he gets up again at half health. Save something for the second time.' }),

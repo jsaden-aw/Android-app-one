@@ -16,38 +16,40 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 
 ## What's in it
 
-- **World:** three lands of open country, 272 areas in all, plus the rooms of 24 dungeons. The Isle of Owing is for levels 1 to 50, the Far Shore for 50 to 75, and the Long Odds for 75 to 100. Ten waystones to travel between (four on the first island), shrines to rest at, a world map and automatic walking.
+- **World:** three lands of open country, 272 areas in all, plus the rooms of 24 dungeons. The Isle of Owing is for levels 1 to 50, the Far Shore for 50 to 75, and the Long Odds for 75 to 100. Nine waystones to travel between, three on each island, a world map and automatic walking.
 - **Classes:** Berserker, Trickster, Hexer, Mud Priest, Corsair, Deepcaller, Gravewalker, Mimic, Assassin and Ranger, 16 spells each. Every spell has five ranks, and every rank changes what it does: further pushes, longer jumps, more range, lower costs, stronger curses. Levels 1 to 100.
-- **Story:** a 104-part main quest in 24 chapters, 15 long side stories, one-off errands and endless bounties. Bosses can be fought in any order.
+- **Story:** a 104-part main quest in 24 chapters, 15 long side stories, a handful of errands worth remembering and one bounty a day. Bosses can be fought in any order.
 - **Heroes:** one save holds all ten classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
 - **Roles:** every class has its own job, a passive nobody else has, and team spells: a Bruiser, a Saboteur, a Curser, a Healer, a Bomber, a Mover, a Summoner, a Protector, a Striker and a Sharpshooter.
 - **Followers:** a quest at level 25 lets another of your heroes fight beside you, and a second joins at 75. You play their turns or put them on Auto.
-- **Rare gear:** each monster carries two kinds of its region's set, about 4% between them, and only 1 drop in 20 is rare or better. The Bestiary in the Journal lists who drops what, with the real odds (`src/drops.js` holds both).
+- **Sets are the chase:** past the first region, each one has two. A **crafted set** of seven, made from parts that only its own monsters carry, the boss's part, refined goods and rare finds. And a **found set** of four that nobody can make: 2% from three particular monsters (12% if starred) and 20% from the boss. Wear a whole one and it wakes a power (`src/sets.js`). Hunt a set from the Journal and it stays on screen. The Bestiary lists every chance.
+- **The market:** shops sell a few parts a day, dear, and buy your spares (`src/market.js`).
+- **345 materials:** raw, refined at a bench, rare finds while gathering, and a part for every monster.
 - **Foes spread out:** each group splits into random knots and starts anywhere on the field, a fair walk from you.
 - **Teams have it harder:** every follower brings more foes with more health and harder hits, and 20% more experience, coins, materials and gear chance (`src/team.js`).
 - **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
-- **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, 5% on Brutal, no pity. A hero can carry three. All eight wake the last giant. Every lair has its own story. The Smallest Bone, ten parts from level 15, opens the first; the other seven giants call from level 58 on, and each makes you fight the way its bone does (`src/attune.js`).
+- **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, no pity. A hero can carry three. All eight wake the last giant. Every lair has its own story. The Smallest Bone, ten parts from level 15, opens the first; the other seven giants call from level 58 on, and each makes you fight the way its bone does (`src/attune.js`).
 - **Boss dice:** 24 dungeons, each with a boss that can drop its own die. When one drops, everybody who's out gets it, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Traps, barrels, poison and burning ground ignore it.
 - **Red squares:** heavy and ranged monsters mark the ground, and the blow lands at the start of their next turn.
 - **Edges:** stepping or being pushed onto the outermost squares costs health, MP or AP depending on the region. So does starting a turn there from round two. It works on monsters too.
 - **Dodge and Lock:** walking away from somebody next to you is a d20 roll of your Dodge against their Lock. Fail and you lose half your MP and 1 AP. Jumps, dashes and invisibility always get away.
-- **Difficulty:** every level between two fighters is worth 5% damage each way, and bosses are walls: gear up, or outplay them.
+- **One difficulty:** every level between two fighters is worth 5% damage each way, and bosses are walls: gear up, or outplay them.
 - **Combat log:** the last few spells and their damage show in the corner, with the whole fight behind the Log button.
 - **Challenges:** most fights come with one or two dares, such as winning without touching the edge. Each one met pays extra XP, coins and drops.
 - **Achievements:** 67 goals that pay coins and renown. Every 100 renown is 1% more XP and coins for every hero, and some give a title.
 - **Hunting:** hares, grouse, foxes, deer and boars roam the wild. Shoot when the closing ring meets the gold one.
 - **Line of sight:** spells and charges stop at walls unless the spell says it goes over obstacles.
-- **Dying:** your ghost wakes at the nearest shrine or waystone and walks back to your body.
+- **Dying:** your ghost wakes at the nearest waystone you’ve lit and walks back to your body.
 - **Ambushes:** starred champions, and groups five or more levels above you, attack when you come within five squares. Anything eight or more levels below you leaves you alone.
 - **Inspecting:** tap anybody in a fight, on any turn, for a side panel with their health, resistances and spells. Tap anywhere else to close it.
 - **Colours:** three parts of every hero, 22 colours each, at creation or later from the Hero screen.
-- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: always in the hero's elements, with a finish you choose and runes up to +8. Meals and elixirs go in the bag, and each lasts one fight. Settings can use them for you before every fight.
+- **Professions:** Woodcutter, Miner, Herbalist, Fisher, Smith, Tailor, Cobbler, Alchemist, Cook and Runesmith, each to level 100. Handmade gear is much stronger than drops: in the two elements you pick, with a finish you choose and runes up to +8. Meals and elixirs go in the bag, and each lasts one fight. Settings can use them for you before every fight.
 - **Auto-fight:** Aggressive, Balanced or Defensive, remembered for each hero.
-- **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-gather for mastered jobs, wear best, three difficulties.
+- **Comfort:** follow a quest with an arrow, cast from the turn order, undo a move, danger view, auto-gather for mastered jobs, wear best.
 
 ## Building
 
@@ -77,13 +79,15 @@ node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps
 node tools/duo.mjs quest|ambush|old            # the level 25 quest, ambushes, older saves
-node tools/calm.mjs                           # when fierce monsters attack, and shrines without any
+node tools/calm.mjs                           # when fierce monsters attack, and waystone areas without any
 node tools/craft.mjs                          # gear in any two elements
 node tools/score.mjs sums|page                # the numbers on the victory screen
 node tools/attune.mjs rules|play N|door|saves  # the giants' own stories
 node tools/gather.mjs [folder]                  # every wood, stone, herb and fish, on the map and in the bag
 node tools/share.mjs [folder] [small]           # a die drops for everybody who's out; weak monsters leave you alone
 node tools/drops.mjs odds|book               # how rare gear is, and the Bestiary
+node tools/sets.mjs odds|play [folder]        # set powers, parts, the market and hunting a set
+node tools/old72.mjs                         # a save from before 7.2
 node tools/edge.mjs                           # nobody starts on the edge, Auto keeps off it
 node tools/bare.mjs                           # the eye button that hides the buttons
 node tools/faces.mjs                          # every hero on one Hero screen

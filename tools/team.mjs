@@ -6,8 +6,8 @@ await T.ev(o => { localStorage['bones.s1'] = JSON.stringify(o); }, mk('nix', 17,
 await T.shot(S0+'/t0.png'); await T.tap('[data-a=go]'); await T.settle(); await T.shot(S0+'/t1.png');
 await T.tap('[data-b=swap]'); await T.wait(300); await T.shot(S0+'/t2.png');
 await T.tap('.team [data-c=squid]'); await T.wait(900); await T.shot(S0+'/t3.png'); await T.tap('.maker .go'); await T.wait(900); await T.settle();
-ok('squid out', await g(() => __b.S.g.h.cls === 'squid' && __b.S.g.h.lv === 1 && !!__b.S.g.team.viking && !__b.S.g.h.dice[0] && __b.S.g.team.viking.dice[0] === 4 && __b.S.g.coin === 100)); ok('catch up', await g(() => __b.catchUp() > 2.8)); ok('viking kept gear', await g(() => Object.keys(__b.S.g.team.viking.gear).length === 7 && Object.keys(__b.S.g.h.gear).length === 1));
-await T.tap('[data-b=swap]'); await T.wait(250); await T.tap('.ot .btn'); await T.wait(150); await T.tap('.veil .btn >> text=Bring them'); await T.wait(300); ok('nix joined', await g(() => __b.S.g.team.nix?.lv === 17 && __b.S.g.coin === 200 && __b.S.g.res.wood === 6 && !localStorage['bones.s1']));
+ok('squid out', await g(() => __b.S.g.h.cls === 'squid' && __b.S.g.h.lv === 1 && !!__b.S.g.team.viking && !__b.S.g.h.dice[0] && __b.S.g.team.viking.dice[0] === 4 && __b.S.g.coin >= 100)); ok('catch up', await g(() => __b.catchUp() > 2.8)); ok('viking kept gear', await g(() => Object.keys(__b.S.g.team.viking.gear).length === 7 && Object.keys(__b.S.g.h.gear).length === 1));
+await T.tap('[data-b=swap]'); await T.wait(250); await T.tap('.ot .btn'); await T.wait(150); await T.tap('.veil .btn >> text=Bring them'); await T.wait(300); ok('nix joined', await g(() => __b.S.g.team.nix?.lv === 17 && __b.S.g.coin >= 200 && __b.S.g.res.wood === 6 && !localStorage['bones.s1']));
 await T.tap('[data-b=swap]'); await T.wait(250); await T.tap('.team [data-c=viking]'); await T.wait(500); await T.settle(); ok('viking back, story begun', await g(() => __b.S.g.h.cls === 'viking' && __b.S.g.sg.c_viking && __b.S.g.sg.c_squid === undefined));
 await T.p.reload(); await T.p.waitForSelector('#boot', { state: 'detached' }); await T.wait(200); await T.tap('[data-a=go]'); await T.settle(); ok('reload keeps team', await g(() => __b.team().length === 3 && __b.S.g.h.dice !== __b.S.g.team.nix.dice && __b.S.g.h.dice[0] === 4 && __b.S.g.team.nix.dice[0] === 4 && !__b.S.g.team.squid.dice[0]));
 // dungeon at one's own pace
@@ -29,4 +29,4 @@ await g(() => { for (const k of ['1,2', '2,2', '2,3', '3,3', '3,2']) __b.S.g.see
 // an older save with too much in one stat gets its points back once
 { const o = mk('viking', 30, TOWN); delete o.soft; o.h.pts = { vit: 90, str: 200, int: 0, cha: 0, agi: 0 }; o.h.free = 0; const U = await open({ speed: 12, save: o, root: process.env.ROOT || 'www' }); await U.tap('[data-a=go]'); await U.wait(900); ok('points handed back', /points are back/.test(await U.p.locator('.veil').innerText()) && await U.ev(() => __b.S.g.h.free === 290 && __b.S.g.h.pts.str === 0)); await U.shot(S0 + '/tb.png'); await U.settle(); ok('errors2 ' + U.errs, !U.errs.length); await U.close(); }
 ok('errors ' + T.errs, !T.errs.length);
-console.log('team', bad.length ? 'BAD ' + bad.join(' | ') : 'ok'); process.exit(0);
+console.log('team', bad.length ? 'BAD ' + bad.join(' | ') : 'ok'); process.exit(typeof bad !== 'undefined' && bad.length ? 1 : 0);

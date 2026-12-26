@@ -23,6 +23,8 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Roles:** every class has its own job, a passive nobody else has, and team spells: a Bruiser, a Saboteur, a Curser, a Healer, a Bomber, a Mover, a Summoner, a Protector, a Striker and a Sharpshooter.
 - **Followers:** a quest at level 25 lets another of your heroes fight beside you, and a second joins at 75. You play their turns or put them on Auto.
 - **Rare gear:** each monster carries two kinds of its region's set, about 4% between them, and only 1 drop in 20 is rare or better. The Bestiary in the Journal lists who drops what, with the real odds (`src/drops.js` holds both).
+- **Foes spread out:** each group splits into random knots and starts anywhere on the field, a fair walk from you.
+- **Teams have it harder:** every follower brings more foes with more health and harder hits, and 20% more experience, coins, materials and gear chance (`src/team.js`).
 - **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
@@ -59,7 +61,7 @@ Every creature has a resistance or a weakness for each element (`src/data.js`): 
 
 Towns also have a shop and an inn to walk into, and the homestead's house has an inside that grows with it (`src/rooms.js`, `src/inns.js`). `tools/furniture.py` draws the beds and counters, and `tools/house.mjs` uses every room with real taps.
 
-Every town has a second street, Craft Row, with a building to walk into for each craft (`src/rooms.js`; ids `c1,4` and `h1,4:smith`). `tools/pack7.py` turns the pixel art furniture into smooth cartoon props with `tools/smooth.py`, and `tools/row.mjs` walks into every workshop.
+Towns are as big as they need to be: Mudwick is two screens, Port Tarry and Hearthhold three, Newpenny and Lastlight four (`QUARTER` in `src/gen.js`). The six workshops stand along those streets, and each is a building to walk into (`src/rooms.js`; ids like `h1,4:smith`). `tools/pack7.py` turns the pixel art furniture into smooth cartoon props with `tools/smooth.py`, and `tools/row.mjs` walks every street and into every workshop.
 
 `tools/pack.py` makes the sheets in `www/a` from the original art packs.
 
@@ -79,11 +81,14 @@ node tools/calm.mjs                           # when fierce monsters attack, and
 node tools/craft.mjs                          # gear in any two elements
 node tools/score.mjs sums|page                # the numbers on the victory screen
 node tools/attune.mjs rules|play N|door|saves  # the giants' own stories
+node tools/gather.mjs [folder]                  # every wood, stone, herb and fish, on the map and in the bag
 node tools/share.mjs [folder] [small]           # a die drops for everybody who's out; weak monsters leave you alone
 node tools/drops.mjs odds|book               # how rare gear is, and the Bestiary
 node tools/edge.mjs                           # nobody starts on the edge, Auto keeps off it
 node tools/bare.mjs                           # the eye button that hides the buttons
 node tools/faces.mjs                          # every hero on one Hero screen
+node tools/apart.mjs                          # foes start in separate spots, never the same way twice
+node tools/crowd.mjs [folder]                  # a team meets more and tougher foes, for better pay
 node tools/place.mjs                          # placing followers before a fight
 node tools/ear.mjs start|story|saves          # the story that opens the lairs
 node tools/bones.mjs lair|shrine|lose        # giants' lairs, carrying bones, the last table
@@ -95,3 +100,7 @@ node tools/extra.mjs errands|lose|save|sizes|half|far|dice
 ```
 
 Characters, tiles and effects are from CraftPix packs. Fonts: Pirata One and Alegreya Sans (OFL).
+
+Growth: 5 stat points and 1 spell point a level, ten spell points to take a spell to rank 5, and gear whose best stat stays within `topStat` in `src/data.js` (10 up to level 20, under 30 until level 60). `SPELLAT` says when spells arrive, and `LEAN` in `src/fight.js` keeps monsters in step. `tools/lean.mjs` checks all of it and that older saves convert.
+
+My rules: players can write their own orders for Auto, as in "A friend is under 50% → Mud Balm". `src/gambit.js` holds the tests a rule can make, `src/rules.js` is the editor, and `plan()` in `src/brain.js` tries the rules from the top before falling back on a style. `tools/rules.mjs` checks them.

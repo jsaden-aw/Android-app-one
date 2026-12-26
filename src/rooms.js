@@ -1,12 +1,12 @@
 import { INNS, GUEST, KEEP, SPK4 } from './inns.js';
-// Craft Row: a second street in every town with a workshop for each craft, and the inside of every one of them.
-// Screen ids: 'c1,4' is the Row of the town at 1,4, and 'h1,4:smith' is the smithy on it.
-export const CRAFTS = ['smith', 'tailor', 'cobbler', 'alch', 'cook', 'rune'], hub = id => /^[ch](\d+,\d+)/.exec(id || '')?.[1], craftOf = id => /:(\w+)$/.exec(id)?.[1];
+// The inside of every workshop, shop, inn and home. Where their doors are is in gen.js: the workshops stand along the streets of each town.
+// Screen ids: 'h1,4:smith' is the smithy of the town at 1,4.
+export const CRAFTS = ['smith', 'tailor', 'cobbler', 'alch', 'cook', 'rune'], hub = id => /^h(\d+,\d+)/.exec(id || '')?.[1], craftOf = id => /:(\w+)$/.exec(id)?.[1];
 export const HOUSE = { smith: 'Smithy', tailor: 'Tailor’s', cobbler: 'Cobbler’s', alch: 'Still Room', cook: 'Kitchen', rune: 'Rune Hall', shop: 'Shop', inn: 'Inn', home: 'Home' };
 const TALL = { k_smelter_house: 288, v_wooden_house2: 344, v_wooden_warehouse1: 256, s_house: 336, v_brick_house2: 344, k_dwarf_house_1: 307 };
-// where each building stands on the Row: [craft, building, column, row, height in tiles]
-export const ROW = [['cobbler', 'v_wooden_warehouse1', 1, 8, 4.1], ['smith', 'k_smelter_house', 5, 8, 4.5], ['tailor', 'v_wooden_house2', 9, 8, 4.6], ['alch', 's_house', 3, 16, 4.2], ['cook', 'v_brick_house2', 7, 16, 4.6], ['rune', 'k_dwarf_house_1', 11, 16, 4.3]].map(([j, k, c, r, h]) => [j, k, c, r, 64 * h / TALL[k]]);
-export const ROWBITS = [['s_lantern', 3, 9], ['s_lantern', 7, 9], ['k_sack_of_charcoal', 6, 10], ['wooden_barrel', 9, 17], ['s_lantern', 5, 17], ['wooden_cart', 11, 11]], OUT = [1, 17];
+// how big each workshop is drawn, from its height in tiles
+const HIGH = { v_wooden_warehouse1: 4.1, k_smelter_house: 4.5, v_wooden_house2: 4.6, s_house: 4.2, v_brick_house2: 4.6, k_dwarf_house_1: 4.3 };
+export const sized = k => TALL[k] ? { s: 64 * HIGH[k] / TALL[k] } : {};
 // the people who run them: one of each in every town
 const FOLK = { smith: ['orc', ['Bruna', 'Dorrik', 'Ingot', 'Hale', 'Cinder Meg']], tailor: ['nix', ['Thimble', 'Bobbin', 'Selvedge', 'Twill', 'Velvet Ann']], cobbler: ['cave', ['Old Welt', 'Tongue', 'Eyelet', 'Brogue', 'Last Lars']], alch: ['squid', ['Fizz', 'Dregs', 'Cordial', 'Tincture', 'Dr Maybe']], cook: ['chief', ['Ladle', 'Crumb', 'Skillet', 'Gristle', 'Seconds']], rune: ['zombie', ['Mumble', 'Etch', 'Glyph', 'Sigil', 'Quill']] };
 export const crew = towns => Object.assign({ ...SPK4 }, Object.fromEntries(towns.map((t, i) => ['inn@' + t, KEEP[i]])), Object.fromEntries(towns.flatMap((t, i) => CRAFTS.map(j => [`${j}@${t}`, [FOLK[j][1][i], FOLK[j][0], j === 'cobbler' ? '' : ['', 'blue', 'frost', 'ash', 'violet'][i]]]))));
@@ -39,4 +39,4 @@ export function houseMap(id, K, Z, home = {}) { const town = hub(id), job = craf
   for (let u = 0; u < NU; u++) for (let v = 0; v < NV; v++) m.cells.set(K(...at(u, v)), 0); const put = ([k, u, v, s, more = []]) => { const [x, y] = at(u, v); m.props.push({ k, x, y, s }); for (const c of [[u, v], ...more]) m.cells.set(K(...at(...c)), 2); return [x, y]; };
   R.things.forEach(put); m.benches = (R.benches || [[...R.bench.slice(0, 4), job]]).map(([k, u, v, s, j, more]) => { const [x, y] = put([k, u, v, s, more]); return { x, y, job: j }; }); m.bench = m.benches[0]; if (R.bar) put(['j_bar', 4, 1, 1, [[3, 1], [5, 1]]]);
   const stand = (id, [u, v], job) => { const [x, y] = at(u, v); if (m.cells.get(K(x, y)) !== 0) return; m.npc.push({ id, x, y, job }); m.cells.set(K(x, y), 1); }, dc = NU >> 1, O = at(dc, NV - 1); if (job === 'shop') stand(home.shop, R.who); else if (R.who) stand(`${job}@${town}`, R.who, job); if (R.guest) stand(GUEST[town], R.guest); (home.mates || []).slice(0, R.mates?.length || 0).forEach((w, i) => stand(w, R.mates[i], 'mate'));
-  m.start = at(dc, NV - 2); m.ways = [{ t: 'way', x: O[0], y: O[1], to: (CRAFTS.includes(job) ? 'c' : '') + town, label: 'Outside', out: 1 }]; return m; }
+  m.start = at(dc, NV - 2); m.ways = [{ t: 'way', x: O[0], y: O[1], to: home.out || town, label: 'Outside', out: 1 }]; return m; }

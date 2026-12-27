@@ -37,7 +37,7 @@ The Deepcaller's tentacles: [Designed by Magnific](https://www.magnific.com), un
 - **Elder Bones:** eight bones, one of each in the whole game. Each lies in the lair of the giant it belonged to (levels 50, 60, 70, 80, 90 and three at 100), who uses its power on you. 3% a win, no pity. A hero can carry three. All eight wake the last giant. Every lair has its own story. The Smallest Bone, ten parts from level 15, opens the first; the other seven giants call from level 58 on, and each makes you fight the way its bone does (`src/attune.js`).
 - **Boss dice:** 24 dungeons, each with a boss that can drop its own die. When one drops, everybody who's out gets it, and you unlock up to 9 slots.
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
-- **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Traps, barrels, poison and burning ground ignore it.
+- **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Melee hits lose only half of that. Traps, barrels, poison and burning ground ignore it.
 - **Red squares:** heavy and ranged monsters mark the ground, and the blow lands at the start of their next turn.
 - **Stats are bought:** a level gives 5 stat points and 1 spell point, and nothing else. Health and damage come from points and gear. AP and MP can’t be bought.
 - **Edges:** stepping or being pushed onto the outermost squares costs health, MP or AP depending on the region. So does starting a turn there from round two. It works on monsters too.
@@ -90,6 +90,7 @@ node tools/tent.mjs [folder]                 # the Deepcaller's tentacles
 node tools/chests.mjs [folder]               # materials only chests hold
 node tools/tricks.mjs [folder]               # the Trickster's three tricks
 node tools/refund.mjs                       # points once spent on AP and MP come back
+node tools/guard.mjs                        # how much On guard takes off ranged and melee hits
 node tools/kits.mjs                         # the Mud Priest, Mimic and Gravewalker
 node tools/blood.mjs                        # what the Berserker's spells cost him
 node tools/mend.mjs                         # followers heal at the hero's pace

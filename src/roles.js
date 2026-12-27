@@ -3,7 +3,7 @@
 // how much likelier the Assassin is to crit from behind
 export const BACKCRIT = 25;
 export const TRAIT = {
-  viking: { id: 'rage', role: 'Bruiser', n: 'Red Mist', t: 'The lower your health, the harder you hit: up to 40% more.' },
+  viking: { id: 'rage', role: 'Bruiser', n: 'Red Mist', t: 'The lower your health, the harder you hit: up to 40% more. Every hit heals you for a fifth of the damage.' },
   nix: { id: 'rig', role: 'Saboteur', n: 'Rigged', t: 'Traps do 50% more damage to a foe who is pushed or pulled into one. They also grow 20% stronger each turn they wait, up to 60%.' },
   chief: { id: 'cinder', role: 'Curser', n: 'Cinders', t: 'Each fire hit leaves a cinder, up to 5 on a foe. Every cinder strips 3% resistance, for the whole team. When a foe falls, its cinders and your curses jump to others within 2 cells.' },
   gob: { id: 'over', role: 'Support', n: 'Overflow', t: 'Healing somebody past full health turns the rest into a shield, up to 15% of their health.' },

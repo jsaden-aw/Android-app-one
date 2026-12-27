@@ -26,6 +26,8 @@ The Deepcaller's tentacles: [Designed by Magnific](https://www.magnific.com), un
 - **Heroes:** one save holds all ten classes. Swap any time outside a fight. Bag, coins, jobs and quests are shared. Worn gear and boss dice belong to each hero, and each class has its own story.
 - **Roles:** every class has its own job, a passive nobody else has, and team spells: a Bruiser, a Saboteur, a Curser, a Healer, a Bomber, a Mover, a Summoner, a Protector, a Striker and a Sharpshooter.
 - **Followers:** a quest at level 25 lets another of your heroes fight beside you, and a second joins at 75. You play their turns or put them on Auto.
+- **Recipes and Bestiary:** the Journal lists every recipe. Tap an ingredient to jump to the monster that drops it, or to see where it's gathered, made or found. The Bestiary says where each monster lives and shows it on the map.
+- **Placement:** two groups of starting squares, left and right, with the foes between them.
 - **Sets are the chase:** past the first region, each one has two. A **crafted set** of seven, made from parts that only its own monsters carry, the boss's part, refined goods and rare finds. And a **found set** of four that nobody can make: 2% from three particular monsters (12% if starred) and 20% from the boss. Wear a whole one and it wakes a power (`src/sets.js`). Hunt a set from the Journal and it stays on screen. The Bestiary lists every chance.
 - **The market:** shops sell a few parts a day, dear, and buy your spares (`src/market.js`).
 - **345 materials:** raw, refined at a bench, rare finds while gathering, and a part for every monster.
@@ -113,6 +115,8 @@ node tools/attune.mjs rules|play N|door|saves  # the giants' own stories
 node tools/gather.mjs [folder]                  # every wood, stone, herb and fish, on the map and in the bag
 node tools/share.mjs [folder] [small]           # a die drops for everybody who's out; weak monsters leave you alone
 node tools/drops.mjs odds|book               # how rare gear is, and the Bestiary
+node tools/recipes.mjs                       # the Recipes tab, its links, and where monsters live
+node tools/flanks.mjs                        # starting squares: a group on each side
 node tools/sets.mjs odds|play [folder]        # set powers, parts, the market and hunting a set
 node tools/old72.mjs                         # a save from before 7.2
 node tools/edge.mjs                           # nobody starts on the edge, Auto keeps off it

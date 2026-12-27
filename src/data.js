@@ -318,7 +318,7 @@ export const pouch = lv => 1 + SLOTLV.filter(l => lv >= l).length; export const 
 export const TABLES = 10, HIGH = t => ({ hp: 1.4 + t * .42, pw: 1.6 * 1.18 ** t }), RULES = [[1, 'Foes have more health and hit much harder every step up'], [2, 'Poison gas: it seeps in at the start of each round'], [3, 'Foes explode when they fall'], [4, 'The boss has a second helping at half health'], [5, 'Every three rounds, foes gain 20 Power'], [7, 'Another boss sits in'], [9, 'Every foe is a champion']], highChance = t => Math.min(90, 40 + t * 5), grandFor = t => DICE.map((d, i) => i).filter(i => DICE[i].tier && DICE[i].tier <= t);
 
 // What needs a clear line. Everything thrown, shot, poured or run does; only what drops from above, comes up from below, hops over things, or is a blessing on a friend gets to skip it
-export const OVER = 'meteor rain comet cannon worldax starfall winter fleet arain sun toads parrots kraken forest hole finale fuse offer plague leap swing hop blink step2 leapk dive burrow hail rockf flare judge foretell wheel doom'.split(' ');
+export const OVER = 'meteor rain comet cannon worldax starfall winter fleet sun toads parrots kraken forest hole finale fuse offer plague leap swing hop blink step2 leapk dive burrow hail rockf flare judge foretell wheel doom'.split(' ');
 for (const k in SP) { const s = SP[k]; if (s.self || s.r?.[1] < 2) continue; if (OVER.includes(k)) { delete s.los; s.over = 1; } else if (!s.ally) s.los = 1; }
 
 // When each class learns its sixteen spells: three to start with, one at 5, one at 10, then one every five levels and later every ten. LEARN puts the spell a class is built around early

@@ -30,7 +30,7 @@ The Deepcaller's tentacles: [Designed by Magnific](https://www.magnific.com), un
 - **The market:** shops sell a few parts a day, dear, and buy your spares (`src/market.js`).
 - **345 materials:** raw, refined at a bench, rare finds while gathering, and a part for every monster.
 - **Foes spread out:** each group splits into random knots and starts anywhere on the field, a fair walk from you.
-- **Teams have it harder:** every follower brings more foes with more health and harder hits, and 20% more experience, coins, materials and gear chance (`src/team.js`).
+- **Teams have it a little easier:** every follower brings more foes, but no tougher ones (bosses get 80% more health), and 20% more experience, coins, materials and gear chance (`src/team.js`).
 - **The High Tables:** at level 100, every dungeon again in ten steps, each harder, with new rules, Mythic gear, boss dice above six and six Grand Dice. Bring a third follower.
 - **Dungeons:** each is weak to one element and resists another, so every class has places it shines and places it struggles. One free visit a day each, then keys.
 - **Soft caps:** a stat's first 100 cost 1 point each, the next 100 cost 2, and so on.
@@ -71,6 +71,8 @@ Every creature has a resistance or a weakness for each element (`src/data.js`): 
 Towns also have a shop and an inn to walk into, and the homestead's house has an inside that grows with it (`src/rooms.js`, `src/inns.js`). `tools/furniture.py` draws the beds and counters, and `tools/house.mjs` uses every room with real taps.
 
 The Isle of Owing (levels 1 to 50) is 731 screens. Each letter of `WORLD` there is a block of six, three across and two down: the first keeps the old id (`4,3`) and holds whatever people, dungeons and quests point at, the other five (`4.3,3` to `4.6,3.5`) are open country with monsters, gathering, fishing and hunting but no locked chests. `ZL` lists the lettered screens of a zone, `ZA` all of them.
+
+A place's "for level" is where heroes in crafted gear win about half its fights on Auto, alone or with a follower, whichever you have with you (`fitLv` in `src/team.js`, checked by `tools/ready.mjs`). A dungeon's is where its boss is beaten half the time (`fitDun`). The giants' lairs keep their own level. The number over a group is its monsters' own levels added up.
 
 Fights happen on a bigger field: the screen you're on with the land around it opened up, 19 by 28 squares (`arena` in `src/gen.js`), seen through a camera (`view` in `src/iso.js`, `cam` in `src/battle.js`). It follows whose turn it is; drag to look around, pinch to zoom. Only the very first fight, Pim's lesson, stays on the plain screen.
 
@@ -117,7 +119,7 @@ node tools/edge.mjs                           # nobody starts on the edge, Auto 
 node tools/bare.mjs                           # the eye button that hides the buttons
 node tools/faces.mjs                          # every hero on one Hero screen
 node tools/apart.mjs                          # foes start in separate spots, never the same way twice
-node tools/crowd.mjs [folder]                  # a team meets more and tougher foes, for better pay
+node tools/crowd.mjs [folder]                  # a team meets more foes, for better pay
 node tools/place.mjs                          # placing followers before a fight
 node tools/ear.mjs start|story|saves          # the story that opens the lairs
 node tools/bones.mjs lair|shrine|lose        # giants' lairs, carrying bones, the last table

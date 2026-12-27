@@ -72,6 +72,8 @@ Towns also have a shop and an inn to walk into, and the homestead's house has an
 
 The Isle of Owing (levels 1 to 50) is 731 screens. Each letter of `WORLD` there is a block of six, three across and two down: the first keeps the old id (`4,3`) and holds whatever people, dungeons and quests point at, the other five (`4.3,3` to `4.6,3.5`) are open country with monsters, gathering, fishing and hunting but no locked chests. `ZL` lists the lettered screens of a zone, `ZA` all of them.
 
+Fights happen on a bigger field: the screen you're on with the land around it opened up, 19 by 28 squares (`arena` in `src/gen.js`), seen through a camera (`view` in `src/iso.js`, `cam` in `src/battle.js`). It follows whose turn it is; drag to look around, pinch to zoom. Only the very first fight, Pim's lesson, stays on the plain screen.
+
 Towns are as big as they need to be: Mudwick is two screens, Port Tarry and Hearthhold three, Newpenny and Lastlight four (`QUARTER` in `src/gen.js`). The six workshops stand along those streets, and each is a building to walk into (`src/rooms.js`; ids like `h1,4:smith`). `tools/pack7.py` turns the pixel art furniture into smooth cartoon props with `tools/smooth.py`, and `tools/row.mjs` walks every street and into every workshop.
 
 `tools/pack.py` makes the sheets in `www/a` from the original art packs.

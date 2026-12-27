@@ -204,8 +204,27 @@ export function mapOf(id) {
   for (let i = 0; i < 40 && !dun; i++) { const c = r() < .5 ? -1.2 - r() * 4 : 13.6 + r() * 4, q = r() * 21, x = Math.round(c + q / 2), y = Math.round(q / 2 - c + 12); if (!inside(x, y) && get(x, y) && get(x, y) !== '~' && !m.hi.has(K(x, y)) && apart(x, y, 2)) { const k = F.tall[r() * F.tall.length | 0]; m.props.push({ k, x, y, s: k[1] === '_' ? PS[k] : PS.tree_large, out: 1, flip: r() < .5 }); } }
   for (const k in m.ex) (m.gate ||= {})[k] = gate[k];
   m.pool = Object.keys(MOB).filter(k => MOB[k].z === z && !MOB[k].boss); return cache[id] = m; }
-// fights stay off the top rows so nobody stands under the turn order
-export const fightCells = m => { const top = k => cr(k >> 6, k & 63)[1] < 4, c = mainland(new Map([...m.cells].map(([k, v]) => [k, v === 0 && top(k) ? 2 : v]))); c.cut = new Set([...c.keys()].filter(top)); return c; };
+// Where a fight happens: the same screen with the land around it opened up, 19 across and 28 down instead of 13 and 20. Everything sits AS further along both
+// ways, so no square has a negative number
+export const AS = 8, FIELD = { c0: -3, c1: 16, r0: -4, r1: 24 };
+export function arena(m) {
+  const n = 52, off = 6, G = FIELD, r = rng(40 + m.a * 10 * 7 + m.b * 10 * 13 + (m.dun ? 500 + m.dun.id * 5 + m.room : 0)), at = (x, y) => m.t[Math.max(0, Math.min(m.h - 1, y + m.off))][Math.max(0, Math.min(m.w - 1, x + m.off))], in2 = (c, q) => c >= G.c0 && c < G.c1 && q >= G.r0 && q < G.r1;
+  const o = { ...m, id: m.id + '*', big: 1, w: n, h: n, off, sh: AS, cells: new Map(), hi: new Map(), props: [], t: Array.from({ length: n }, (_, j) => Array.from({ length: n }, (_, i) => at(i - off - AS, j - off - AS))) }, put = (x, y, c) => { const L = o.t[y + AS + off]; if (L?.[x + AS + off] !== undefined) L[x + AS + off] = c; };
+  // paths run on to the new edge; a dungeon's floor does the same
+  if (m.dun) { for (let q = G.r0; q < G.r1; q++) for (let c = G.c0; c < G.c1; c++) { const p = cell(c, q); if (!inside(...p)) put(...p, '.'); } } else for (const k in m.gate || {}) { const [c, q] = cr(...m.gate[k]), [u, v] = { w: [-1, 0], e: [1, 0], n: [0, -1], s: [0, 1] }[k]; for (let i = 1; i < 9; i++) { const [x, y] = cell(c + u * i, q + v * i); for (const [a, b] of [[0, 0], [1, 0], [0, 1]]) if (!inside(x + a, y + b)) put(x + a, y + b, '.'); } }
+  const set = (x, y, v) => o.cells.set(K(x + AS, y + AS), v), got = (x, y) => o.cells.get(K(x + AS, y + AS)), ter = (x, y) => o.t[y + AS + off]?.[x + AS + off];
+  for (let q = G.r0; q < G.r1; q++) for (let c = G.c0; c < G.c1; c++) { const [x, y] = cell(c, q), v = inside(x, y) && !(m.dun && q < 2) ? m.cells.get(K(x, y)) : ter(x, y) === '~' ? 2 : 0; set(x, y, v ?? 0); }
+  if (m.dun) { for (let c = G.c0; c < G.c1; c++) for (const q of [G.r0, G.r0 + 1]) { const [x, y] = cell(c, q); o.hi.set(K(x + AS, y + AS), G.r0 + 2 - q); set(x, y, 1); } } else for (const [k, h] of m.hi) { const x = k >> 6, y = k & 63; o.hi.set(K(x + AS, y + AS), h); if (!inside(x, y) && got(x, y) !== undefined) set(x, y, 1); }
+  for (const p of m.props) { if (m.dun && p.up) continue; const [c, q] = cr(p.x, p.y); if (p.out && in2(c, q)) { if (ter(p.x, p.y) === '.') continue; if (got(p.x, p.y) === 0) set(p.x, p.y, 1); } o.props.push({ ...p, x: p.x + AS, y: p.y + AS }); }
+  const add = (k, c, q, v, e = {}) => { const [x, y] = cell(c, q); if (!e.up && (got(x, y) !== 0 || o.props.some(p => Math.abs(p.x - AS - x) + Math.abs(p.y - AS - y) < 2))) return; o.props.push({ k, x: x + AS, y: y + AS, s: PS[k] || 1, flip: /^tree|^bush|^rock|^stump/.test(k) && r() < .5, ...e }); if (!e.up) set(x, y, v); };
+  if (m.dun) { const [wl, tall, small] = ROOM[m.z]; for (let c = G.c0 + 1; c < G.c1; c += 3) add(wl, c, G.r0, 1, { s: (PS[wl] || 1) * .9, up: 2 }); for (const [c, q] of [[-2, 5], [-2, 14], [3, -1], [3, 21]]) for (const w of [c, 12 - c]) add(tall, w, q, 1); for (const [c, q] of [[-1, 9], [-2, 19], [5, 21], [0, 0]]) for (const w of [c, 12 - c]) if (r() < .7) add(small, w, q, 1); }
+  else { const F = FLORA[m.z]; for (let i = 0; i < 26; i++) { const c = G.c0 + r() * 19 | 0, q = r() < .5 ? G.r0 + r() * 4 | 0 : 20 + r() * 4 | 0, L = r() < .5 ? F.tall : F.low, k = L[r() * L.length | 0]; if (c >= 13 || c < 0 || q < 0 || q > 19) if (ter(...cell(c, q)) === ',') add(k, c, q, /rock_0[2-5]|bushes_small|stump_short|fence|campfire|_rock_|sack|skeleton|grass_3|chunks_[23]|rafflesia/.test(k) ? 2 : 1); } }
+  const mv = p => p && [p[0] + AS, p[1] + AS]; o.start = mv(m.start); o.foe = mv(m.foe); if (m.field) o.field = m.field.map(mv); if (m.rails) o.rails = m.rails.map(([x, y, i]) => [x + AS, y + AS, i]);
+  mainland(o.cells); return o; }
+// back from the battlefield to the screen: the closest square you can really stand on
+export const homeCell = (m, x, y) => { x -= AS; y -= AS; if (m.cells.get(K(x, y)) === 0 && inside(x, y)) return [x, y]; let b = null, n = 1e9; for (const [k, v] of m.cells) if (v === 0) { const d = Math.abs((k >> 6) - x) + Math.abs((k & 63) - y); if (d < n) { n = d; b = [k >> 6, k & 63]; } } return b; };
+// on a plain screen (the very first fight) nobody stands on the top rows, under the turn order
+export const fightCells = m => { if (m.big) return mainland(new Map(m.cells)); const top = k => cr(k >> 6, k & 63)[1] < 4, c = mainland(new Map([...m.cells].map(([k, v]) => [k, v === 0 && top(k) ? 2 : v]))); c.cut = new Set([...c.keys()].filter(top)); return c; };
 export const side = (x, y) => { const [c, r] = cr(x, y); return c === 0 ? 'w' : c === CW - 1 ? 'e' : r <= 1 ? 'n' : r >= RH - 2 ? 's' : null; };
 export const toward = (a, b) => { const [x, y] = a.split(',').map(Number), [u, v] = b.split(',').map(Number); return u > x ? 'e' : u < x ? 'w' : v > y ? 's' : 'n'; };
 // shortest walk between screens, only through places already visited (the last step may be new)

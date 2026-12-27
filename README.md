@@ -39,7 +39,7 @@ The Deepcaller's tentacles: [Designed by Magnific](https://www.magnific.com), un
 - **Homestead:** a plot all your heroes share, with five buildings to raise and goods to collect each day.
 - **On guard:** past level 3, monsters take 75% less from direct hits in round one, 50% less in round two and 25% less in round three. Traps, barrels, poison and burning ground ignore it.
 - **Red squares:** heavy and ranged monsters mark the ground, and the blow lands at the start of their next turn.
-- **Stats are bought:** a level gives 5 stat points and 1 spell point, and nothing else. Health, damage, AP and MP all come from points and gear.
+- **Stats are bought:** a level gives 5 stat points and 1 spell point, and nothing else. Health and damage come from points and gear. AP and MP can’t be bought.
 - **Edges:** stepping or being pushed onto the outermost squares costs health, MP or AP depending on the region. So does starting a turn there from round two. It works on monsters too.
 - **Dodge and Lock:** walking away from somebody next to you is a d20 roll of your Dodge against their Lock. Fail and you lose half your MP and 1 AP. Jumps, dashes and invisibility always get away.
 - **One difficulty:** every level between two fighters is worth 5% damage each way, and bosses are walls: gear up, or outplay them.
@@ -89,6 +89,7 @@ node tools/crowd.mjs [folder]                # what stands on the map is what yo
 node tools/tent.mjs [folder]                 # the Deepcaller's tentacles
 node tools/chests.mjs [folder]               # materials only chests hold
 node tools/tricks.mjs [folder]               # the Trickster's three tricks
+node tools/refund.mjs                       # points once spent on AP and MP come back
 node tools/kits.mjs                         # the Mud Priest, Mimic and Gravewalker
 node tools/blood.mjs                        # what the Berserker's spells cost him
 node tools/mend.mjs                         # followers heal at the hero's pace

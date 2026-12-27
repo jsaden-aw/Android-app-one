@@ -6,7 +6,7 @@ export const TRAIT = {
   viking: { id: 'rage', role: 'Bruiser', n: 'Red Mist', t: 'The lower your health, the harder you hit: up to 40% more.' },
   nix: { id: 'rig', role: 'Saboteur', n: 'Rigged', t: 'Traps do 50% more damage to a foe who is pushed or pulled into one. They also grow 20% stronger each turn they wait, up to 60%.' },
   chief: { id: 'cinder', role: 'Curser', n: 'Cinders', t: 'Each fire hit leaves a cinder, up to 5 on a foe. Every cinder strips 3% resistance, for the whole team. When a foe falls, its cinders and your curses jump to others within 2 cells.' },
-  gob: { id: 'over', role: 'Support', n: 'Overflow', t: 'Healing somebody past full health turns the rest into a shield, up to 15% of their health. All your spells use your Water or your Earth, whichever is higher.' },
+  gob: { id: 'over', role: 'Support', n: 'Overflow', t: 'Healing somebody past full health turns the rest into a shield, up to 15% of their health.' },
   captain: { id: 'kegs', role: 'Bomber', n: 'Powder Trail', t: 'Barrels have six tiers. Six of your spells raise them, and barrels within 2 cells set each other off for 25% more each. They never hurt your friends.' },
   squid: { id: 'crush', role: 'Mover', n: 'Pressure', t: 'Foes you slam into something take double the collision damage. Your pulls slam them into you, and being slammed leaves them winded: −1 AP.' },
   zombie: { id: 'soul', role: 'Summoner', n: 'Grave Goods', t: 'Every foe who falls leaves you a soul, up to 5. Each one you hold gives you and what you raise 6% more damage. Some of your spells spend them.' },

@@ -16,4 +16,4 @@ export async function open({ w = 800, h = 360, dpr = 1, save, speed = 8, root = 
   return T; }
 
 // checks of quests, doors and menus need somebody who wins: extra points in everything, on top of what the level gives
-import { spent, soft } from '../src/data.js'; export const strong = h => { for (const k in h.pts) h.pts[k] = spent(soft(h.pts[k]) + 40 + h.lv * (h.cls === 'viking' && k === 'vit' ? 60 : 20)); };
+import { spent, soft } from '../src/data.js'; export const strong = h => { for (const k in h.pts) h.pts[k] = spent(soft(h.pts[k]) + 40 + h.lv * (h.cls === 'viking' && k === 'vit' ? 90 : 40)); };

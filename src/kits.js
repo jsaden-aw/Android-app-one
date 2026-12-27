@@ -5,7 +5,7 @@ export const KIT = {
   mimic: ['chomp', 'coins', 'lid', 'swallow', 'tongue', 'bolt2', 'body', 'chairs', 'image', 'transf', 'slam', 'gather', 'bottom', 'eatlot', 'behindme', 'lunch'],
   zombie: ['claw', 'dirt', 'raise', 'offer', 'archer', 'runner', 'stinker', 'numb', 'lance', 'notdead', 'hole', 'rest', 'wear', 'frenzy', 'worse', 'wakeall'] };
 // old spell → the one that took its place. Ranks, bar slots and Auto rules carry over
-export const MOVED = { flood: 'surge', tide: 'slide', golem: 'bogdown', mossg: 'well', deluge: 'weight', gamble: 'chairs', hotc: 'bolt2', jackpot: 'image', glitter: 'transf', allin: 'gather', edge2: 'eatlot', double2: 'behindme', bankrupt: 'lunch', rot: 'archer', gas: 'runner', plague: 'stinker', feast: 'lance', bones: 'wear', family: 'frenzy' };
+export const MOVED = { scald: 'grab', flood: 'surge', tide: 'slide', golem: 'bogdown', mossg: 'well', deluge: 'weight', gamble: 'chairs', hotc: 'bolt2', jackpot: 'image', glitter: 'transf', allin: 'gather', edge2: 'eatlot', double2: 'behindme', bankrupt: 'lunch', rot: 'archer', gas: 'runner', plague: 'stinker', feast: 'lance', bones: 'wear', family: 'frenzy' };
 export const SP80 = {
   // ---- Mud Priest, earth
   club: { n: 'Bone Club', el: 'e', ap: 3, r: [1, 1], d: [11, 14], debuff: { pow: -25 }, bt: 2, per: 2, t: 'The target hits 25% weaker on its next turn.' },
@@ -24,6 +24,8 @@ export const SP80 = {
   spring: { n: 'Spring Rain', el: 'w', ap: 4, r: [0, 0], self: 1, crew: 5, heal: [26, 34], cd: 4, t: 'A big heal for you and every friend within 5 cells.' },
   surge: { n: 'High Water', el: 'w', ap: 4, r: [0, 0], self: 1, crew: 4, heal: [16, 21], buff: { mp: 2, pow: 20 }, bt: 2, cd: 4, t: 'You and friends within 4 cells are healed, and gain 2 MP and 20 Power, now and next turn.' },
   mother: { n: 'Mother Loam’s Arms', el: 'w', ap: 4, r: [0, 0], self: 1, crew: 4, heal: [44, 58], buff: { shield: 20 }, bt: 2, cd: 5, t: 'A very big heal and a shield worth 20% of their health, for you and every friend within 4 cells.' },
+  // ---- Deepcaller
+  grab: { n: 'Group Hug', el: 'w', ap: 4, r: [1, 6], los: 1, hug: 3, might: 1, cd: 3, t: 'Pick one of your tentacles. It drags in every foe within 3 cells and smashes them all right away. The tentacle isn’t hurt.' },
   // ---- Mimic
   chomp: { n: 'Chomp', el: 'a', ap: 3, r: [1, 1], d: [9, 12], steal: .2, per: 2, t: 'Heals you for a fifth of the damage.' },
   coins: { n: 'Spit Coins', el: 'a', ap: 3, r: [2, 6], los: 1, d: [8, 10], per: 2, adj: 1, t: 'Hard cash.' },
@@ -56,6 +58,7 @@ export const SP80 = {
   stink: { n: 'Old Stinker', el: 'w', ap: 0, r: [0, 2], d: [6, 8] },
   graspd: { n: 'Cold Grasp', el: 'e', ap: 3, r: [1, 1], d: [4, 6], per: 2 } };
 export const UP80 = {
+  grab: 'r1|cd1|hug1|ap1',
   club: 'crit10|d15|enf10|per1', mud: 'r1|mpx1|d15|ap1', mire: 'turns1|mpx1|ap1|area1', boulder: 'push1|r1|deb10|d15', bogdown: 'r1|cd1|apx1|ap1', toads: 'mpx1|r1|cd1|deb20', slide: 'd10|enf10|cd1|area1', weight: 'd10|deb10|cd1|apx1',
   balm: 'heal15|ap1|clean|cd1', bless: 'pow10|ap1|mend2|cd1', skin: 'shield6|cd1|ap1|clean', well: 'r1|ap1|cd1|bap1', surge: 'heal15|crew1|cd1|bmp1', spring: 'heal15|clean|cd1|spow40', mother: 'heal15|shield8|clean|cd1',
   coins: 'r1|crit10|d15|ap1', swallow: 'd15|ap1|cd1|steal20', bolt2: 'bres5|ap1|cd1|bres10', chairs: 'r1|ap1|cd1|guard10', image: 'r1|cop10|cd1|cop15', transf: 'heal15|r1|cost5|cd1', slam: 'push1|mpx1|cd1|area1', gather: 'd10|pull1|cd1|apx1', bottom: 'shield6|heal15|cd1|clean', eatlot: 'd10|steal15|cd1|crit20', behindme: 'shield6|crew1|cd1|bres10', lunch: 'd10|steal10|cd1|apx1',

@@ -2,3 +2,5 @@ node_modules/
 build/
 # the private signing key must never be published
 *.keystore
+# licensed picture: used in the APK, not shared on its own
+www/a/props5.webp

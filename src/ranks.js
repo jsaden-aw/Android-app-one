@@ -18,7 +18,7 @@ export const UP = {
   flash: 'apx1|deb10|cd1|area:disc1', hire: 'hp25|td25|cd2|max1', chain: 'd10|r1|cd1|area1', cannon: 'd10|r2|cd1|area1', board: 'steal25|push1|crit15|cd1', fleet: 'd10|push2|cd1|r2', parrots: 'd10|deb20|cd1|apx1', broad: 'push1|burn6|cd1|crit20',
   // Deepcaller
   lash: 'r1|steal15|d15|per1', inkb: 'r1|mpx1|d15|ap1', reel: 'r1|pull2|cd1|line0', scald: 'r1|burn3|per1|area1', fog: 'r1|apx1|deb15|ap1', jet2: 'push1|r1|per1|line0', tideswap: 'r2|ap1|cd1|guard10', whirlp: 'suck1|mpx1|cd1|area1',
-  spawn: 'hp25|td25|cd1|max1', vent: 'turns1|mpx1|cd1|area1', hearts: 'heal15|clean|cd1|spow40', kraken: 'd10|suck1|cd1|area1', black: 'turns1|r1|cd1|area1', abyssal: 'd10|suck1|cd1|mpx2', maw: 'suck1|steal20|cd1|apx1', drown: 'd10|poit1|cd1|area1',
+  tent: 'hp25|td25|cd1|max1', vent: 'turns1|mpx1|cd1|area1', hearts: 'heal15|clean|cd1|spow40', kraken: 'd10|suck1|cd1|area1', black: 'turns1|r1|cd1|area1', abyssal: 'd10|suck1|cd1|mpx2', maw: 'suck1|steal20|cd1|apx1', drown: 'd10|poit1|cd1|area1',
   // Gravewalker
   claw: 'crit10|steal10|d15|per1', dirt: 'r1|mpx1|d15|ap1', grip: 'r1|pull2|cd1|line0', rot: 'poi30|r1|poit1|cd1', raise: 'hp25|td25|cd1|max1', gas: 'venom4|apx1|per1|area:disc2', numb: 'bres8|cd1|bt1|clean', feast: 'steal15|d10|cd1|refund2',
   hole: 'turns1|r1|mpx1|area1', notdead: 'heal15|clean|cd1|guard12', plague: 'poi25|r1|poit1|cd1', rest: 'd10|steal15|cd1|mpx2', bones: 'mpx1|venom8|cd1|cone1', worse: 'poi25|steal10|cd1|area1', family: 'hp25|max1|cd2|td25', wakeall: 'd10|steal10|cd1|apx1',
@@ -35,6 +35,8 @@ const up = (o, k, n) => { o[k] = (o[k] || 0) + n; }, buf = (o, k, n) => { o.buff
 const s1 = n => n > 1 ? 's' : '';
 // word → [change to the spell, how to say it]
 export const RULE = {
+  lnk: [(s, n) => up(s, 'link', n), n => `the totem stands ${n} turn longer`], inf: [(s, n) => up(s, 'infect', n), n => `spreads ${n} cell${s1(n)} further`], ech: [(s, n) => { s.echo *= 1 + n / 100; }, n => `+${n}% to the extra damage`],
+  mir: [(s, n) => up(s, 'decoy', n), n => `fakes throw back ${n}% more of the damage`],
   d: [(s, n) => { s.d = s.d.map(v => v * (1 + n / 100)); }, n => `+${n}% damage`], crit: [(s, n) => up(s, 'crit', n), n => `+${n}% critical chance with this`], steal: [(s, n) => up(s, 'steal', n / 100), (n, p) => `heals you for ${n}% ${p.steal ? 'more ' : ''}of the damage`],
   r: [(s, n) => { s.r = [s.r[0], s.r[1] + n]; }, n => `+${n} range`], ap: [(s, n) => { s.ap -= n; }, n => `costs ${n} AP less`], cd: [(s, n) => { s.cd -= n; }, n => `ready ${n} turn${s1(n)} sooner`], per: [(s, n) => { s.per += n; }, n => `${n} more use a turn`],
   push: [(s, n) => up(s, 'push', n), (n, p) => `pushes ${n} cell${s1(n)}${p.push ? ' further' : ''}`], pull: [(s, n) => up(s, 'pull', n), n => `pulls ${n} cells further`], suck: [(s, n) => up(s, 'suck', n), n => `drags ${n} cell further`], mpx: [(s, n) => up(s, 'mpx', n), (n, p) => `removes ${n} ${p.mpx ? 'more ' : ''}MP`], apx: [(s, n) => up(s, 'apx', n), (n, p) => `removes ${n} ${p.apx ? 'more ' : ''}AP`],

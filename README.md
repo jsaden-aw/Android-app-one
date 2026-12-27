@@ -14,6 +14,10 @@ A single-player, isometric tactics RPG for Android: ten heroes, up to three foll
 
 Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from version 2 carry over. Older games (the version 1 party RPG and *Carillon*) are in this repository's history.
 
+## Credits
+
+The Deepcaller's tentacles: [Designed by Magnific](https://www.magnific.com), under its free licence. That licence doesn't allow sharing the picture itself, so `www/a/props5.webp` is not in this repository and a build from source needs its own. The APK has it.
+
 ## What's in it
 
 - **World:** three lands of open country, 272 areas in all, plus the rooms of 24 dungeons. The Isle of Owing is for levels 1 to 50, the Far Shore for 50 to 75, and the Long Odds for 75 to 100. Nine waystones to travel between, three on each island, a world map and automatic walking.
@@ -43,7 +47,7 @@ Needs Android 7 or newer, with an up-to-date Android System WebView. Heroes from
 - **Challenges:** most fights come with one or two dares, such as winning without touching the edge. Each one met pays extra XP, coins and drops.
 - **Achievements:** 67 goals that pay coins and renown. Every 100 renown is 1% more XP and coins for every hero, and some give a title.
 - **Hunting:** hares, grouse, foxes, deer and boars roam the wild. Shoot when the closing ring meets the gold one.
-- **Lockpicking:** treasure chests are locked. Stop the light in the gold for each pin: three slips jam it until tomorrow. Chests lock again every day.
+- **Lockpicking:** treasure chests are locked. Stop the light in the gold for each pin: three slips jam it until tomorrow. Chests lock again every day. Each has a 30% chance of a trim and a 10% chance of a relic, and crafted gear from the second set up needs them.
 - **Danger:** Easy, Fair, Hard, Deadly or Hopeless is worked out from your gear, health, spells and followers against the foes’. It’s roughly your chance of winning on Auto: over 90%, 65%, 35%, 10%, or less.
 - **Line of sight:** spells and charges stop at walls unless the spell says it goes over obstacles.
 - **Dying:** your ghost wakes at the nearest waystone you’ve lit and walks back to your body, at half your usual speed.
@@ -82,6 +86,12 @@ node tools/play.mjs dun 0 3 mimic           # plays dungeons 0 to 3
 node tools/jobs.mjs                         # tries every profession
 node tools/buy.mjs [folder]                  # levels give points only; the dungeon box
 node tools/crowd.mjs [folder]                # what stands on the map is what you fight
+node tools/tent.mjs [folder]                 # the Deepcaller's tentacles
+node tools/chests.mjs [folder]               # materials only chests hold
+node tools/tricks.mjs [folder]               # the Trickster's three tricks
+node tools/mend.mjs                         # followers heal at the hero's pace
+node tools/hex.mjs [folder]                  # the Hexer's curses
+node tools/behind.mjs [folder]               # facing, and the Assassin's crits from behind
 node tools/lock.mjs [folder]                 # lockpicking, and the ghost's pace
 node tools/risk.mjs field|boss [seconds]     # does the danger rating match played-out fights?
 node tools/team.mjs                         # swapping heroes, dungeon keys, soft caps

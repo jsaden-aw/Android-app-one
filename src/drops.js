@@ -1,5 +1,5 @@
 // Where gear comes from and how rare it is. The game rolls these numbers and the Bestiary shows them, so the two can't disagree.
-import { DROP, DROPPCT, DROPSTAR, DROPBOSS, PIECE, PARTPCT, STARPARTS } from './sets.js'; import { MOB, SETZ, SLOT, mkItem, dropItem, KEYDROP } from './data.js';
+import { CHESTPCT, DROP, DROPPCT, DROPSTAR, DROPBOSS, PIECE, PARTPCT, STARPARTS } from './sets.js'; import { MOB, SETZ, SLOT, mkItem, dropItem, KEYDROP } from './data.js';
 const KS = ['hat', 'ring', 'boots', 'weapon', 'belt', 'amulet', 'cloak'], R = () => Math.random();
 // chance for each kind: common, fine, rare, legendary, mythic
 export const MIX = { mob: [70, 25, 4.5, .5, 0], champ: [0, 0, 92, 8, 0], chest: [55, 38, 6.5, .5, 0], boss: [0, 65, 31, 4, 0], lair: [0, 0, 80, 20, 0], bounty: [0, 85, 14, 1, 0] };
@@ -22,5 +22,7 @@ export const holds = k => { const z = MOB[k].z, i = holders(z).indexOf(k); retur
 export const found1 = (k, h, champ, up = 0) => { const slot = holds(k); return slot && !MOB[k].boss && R() * 100 < (champ ? DROPSTAR : DROPPCT) * (1 + up) ? dropItem(MOB[k].z, slot, h) : null; };
 export const chest4 = (z, h, up = 0) => DROP[z] ? R() * 100 < DROPBOSS * (1 + up) ? dropItem(z, DROP[z][3][3], h) : null : any(z, MIX.boss, null);
 export const anyPiece = (z, h) => dropItem(z, DROP[z][3][R() * 4 | 0], h);
+// what a treasure chest keeps for gear makers. t: the tier of its region
+export const hoard = t => Object.fromEntries(Object.entries(CHESTPCT).filter(([, c]) => R() * 100 < c).map(([k]) => ['c_' + k + (t || ''), 1]));
 // a handful of parts from a region's ordinary monsters
 export const bits = (z, n) => { const L = Object.keys(MOB).filter(m => MOB[m].z === z && !MOB[m].boss), o = {}; for (let i = 0; i < n; i++) { const k = 'p_' + L[R() * L.length | 0]; o[k] = (o[k] || 0) + 1; } return o; };

@@ -89,6 +89,7 @@ node tools/crowd.mjs [folder]                # what stands on the map is what yo
 node tools/tent.mjs [folder]                 # the Deepcaller's tentacles
 node tools/chests.mjs [folder]               # materials only chests hold
 node tools/tricks.mjs [folder]               # the Trickster's three tricks
+node tools/blood.mjs                        # what the Berserker's spells cost him
 node tools/mend.mjs                         # followers heal at the hero's pace
 node tools/hex.mjs [folder]                  # the Hexer's curses
 node tools/behind.mjs [folder]               # facing, and the Assassin's crits from behind

@@ -2,7 +2,7 @@
 // Four upgrades for each spell, for ranks 2 to 5, split by "|". A rank can hold several, split by a space. See RULE for what the words mean.
 export const UP = {
   // Berserker
-  chop: 'crit10|steal15|d15|per1', leap: 'r1|guard8|cd1|ap1', shove: 'push1|ap1|deb15|push1 mpx1', price: 'pow20|cost3|bt1|bap1', cleave: 'd10|steal20|per1|area:disc2', throwa: 'r1|mpx1|per1|ap1', skull: 'shield5|spow20|cd1|clean bt1', whirl: 'd10|mpx1|steal20|ap1',
+  chop: 'crit10|deb10|d15|per1', leap: 'r1|guard8|cd1|ap1', shove: 'push1|ap1|deb15|push1 mpx1', price: 'pow20|cost3|bt1|bap1', cleave: 'd10|mpx1|per1|area:disc2', throwa: 'r1|mpx1|per1|ap1', skull: 'shield5|spow20|cd1|clean bt1', whirl: 'd10|mpx1|deb15|ap1',
   quake: 'push1|deb15|cd1|area1', wind2: 'heal15|clean|cd1|spow40', meteor: 'r2|burn4|cd1|area1', last: 'shield6|bmp1|cd1|bap1', split: 'd10|deb15|cd1|cone1', bloodb: 'steal10|burn5|cd1|area1', kin: 'hp25|max1|cd2|hp25', worldax: 'r2|exec|cd1|area1',
   // Trickster
   stab: 'crit10|steal10|d15|per1', knife: 'r1|crit10|d15|ap1', snare: 'r1|venom4|mpx1|per1 ap1', hook: 'r1|pull2|cd1|line0', fade: 'bmp1|ap1|cd1|bt1', venom: 'poi30|r1|poit1|cd1', swap: 'r2|ap1|cd1|guard10', lights: 'crit15|r1|refund2|cd1',
@@ -30,7 +30,7 @@ export const UP = {
   marked: 'deb10|bt1|ap1|cd1', double: 'hp25|max1|cd1|hp25', nerve: 'crit10|apx1|cd1|ap1', lastsh: 'r1|steal20|cd1|refund3', cuts: 'd10|venom8|cd1|cone1', nobody: 'r2|crit15|cd1|refund3', moonless: 'pow25|bmp1|cd1|bap1', thousand: 'd10|crit15|cd1|refund3',
   // Ranger
   shoot: 'r1|crit10|d15|ap1', bramble: 'r1|venom3|mpx1|per1 ap1', repel: 'push1|r1|deb15|ap1', tumble: 'r1|spow20|cd1|bmp1', frosta: 'r1|mpx1|per1|ap1', pierce: 'd10|len2|deb15|per1', steady: 'pow15|bcrit10|cd1|bap1', arain: 'd10|r1|cd1|area1',
-  hmark: 'deb10|bt1|ap1|cd1', pet: 'hp25|td25|cd2|hp25', nettle2: 'turns1|poi30|cd1|area1', heart: 'crit15|r2|cd1|refund3', storm3: 'push1|d10|cd1|cone1', winter: 'd10|r1|cd1|deb20', forest: 'turns1|mpx1|cd1|area1', antler: 'd10|len3|cd1|exec' };
+  hmark: 'deb10|bt1|ap1|cd1', pet: 'hp25|td25|cd2|hp25', nettle2: 'turns1|poi30|cd1|r1', heart: 'crit15|r2|cd1|refund3', storm3: 'push1|d10|cd1|cone1', winter: 'd10|r1|cd1|deb20', forest: 'turns1|mpx1|cd1|area1', antler: 'd10|len3|cd1|exec' };
 const up = (o, k, n) => { o[k] = (o[k] || 0) + n; }, buf = (o, k, n) => { o.buff = { ...o.buff }; up(o.buff, k, n); }, self = (o, k, n, t = 2) => { o.me = { ...o.me, [k]: (o.me?.[k] || 0) + n }; o.met = Math.max(t, o.met || 0); };
 const s1 = n => n > 1 ? 's' : '';
 // word → [change to the spell, how to say it]
